@@ -3,8 +3,21 @@
  * 最後更新：2026-12-19（整合 DoD CMPR / CRS / MND / JJOC / DAPA / 烏軍總參謀部 2025–2026 公開數據）
  */
 window.WAR_2026_INTEL = {
-    updatedAt: '2026-12-19',
-    edition: '2026 Q4 Verified Global & Indo-Pacific Update',
+    updatedAt: '2026-12-20',
+    edition: '2026 Q4 Verified Global & Indo-Pacific Update (Dual-Axis Warning + v3.0 Wargame)',
+    dualAxisBaseline: {
+        asOf: '2026-12-20',
+        axisA: {
+            code: 'ORANGE',
+            label: '🟠 ORANGE（海上隔離／執法施壓常態化）',
+            summary: '海警環臺常態巡查、「管轄海域」法律敘事與商船詢查已成立；尚未出現大規模強制停船扣押與航商系統性停航。'
+        },
+        axisB: {
+            code: 'ORANGE-LOW',
+            label: '🟠 ORANGE-LOW（戰役能力高／臨戰動員低）',
+            summary: '多軍種聯演、民用 Ro-Ro 與浮動棧橋卸載能力已公開驗證；尚未出現大規模民船徵用、野戰血庫前推與部隊離營轉作戰編隊。'
+        }
+    },
 
     highlights: [
         {

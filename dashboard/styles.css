@@ -1586,3 +1586,288 @@ body {
 .color-red { color: var(--color-red); }
 
 
+
+
+/* ==========================================================================
+   2026 Q4 Dual-Axis Upgrade, Intel Ticker, Domain Matrix & Wargame Bridge
+   ========================================================================== */
+.ver-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 210, 211, 0.16);
+    border: 1px solid var(--color-cyan);
+    color: var(--color-cyan);
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.intel-ticker-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px 32px;
+    background: rgba(9, 15, 28, 0.92);
+    border-bottom: 1px solid var(--border-color);
+}
+.ticker-card {
+    background: rgba(18, 27, 45, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+.ticker-card.red { border-left: 3px solid var(--color-red); }
+.ticker-card.blue { border-left: 3px solid var(--color-blue); }
+.ticker-card.yellow { border-left: 3px solid var(--color-yellow); }
+.ticker-lbl { font-size: 0.7rem; color: var(--text-secondary); display: block; }
+.ticker-val { font-size: 1.02rem; font-weight: 700; color: #fff; font-family: var(--font-mono); margin: 2px 0; }
+.ticker-sub { font-size: 0.68rem; color: var(--text-muted); }
+
+/* Dual Axis Cards */
+.dual-axis-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.axis-card {
+    background: rgba(13, 19, 34, 0.85);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+.axis-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.axis-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 0.3px;
+}
+.axis-level-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.axis-level-badge.green { background: rgba(46,213,115,0.16); color: #2ed573; border-color: #2ed573; }
+.axis-level-badge.yellow { background: rgba(250,204,21,0.16); color: #facc15; border-color: #facc15; }
+.axis-level-badge.orange { background: rgba(255,165,2,0.18); color: #ffa502; border-color: #ffa502; }
+.axis-level-badge.red { background: rgba(255,71,87,0.20); color: #ff4757; border-color: #ff4757; }
+.axis-level-badge.black { background: rgba(15,23,42,0.95); color: #f87171; border-color: #f43f5e; box-shadow: 0 0 10px rgba(244,63,94,0.45); }
+
+.axis-score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.axis-score-row strong {
+    font-size: 1.45rem;
+    font-family: var(--font-mono);
+    color: #fff;
+}
+.axis-score-row span {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+/* 5-Stage Conversion Ladder */
+.ladder-card {
+    background: rgba(13, 19, 34, 0.78);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+.ladder-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.ladder-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+.ladder-node {
+    text-align: center;
+    padding: 7px 6px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+.ladder-node span { display: block; font-size: 0.72rem; font-weight: 700; }
+.ladder-node small { font-size: 0.65rem; }
+.ladder-node.reached {
+    background: rgba(255, 165, 2, 0.14);
+    border-color: rgba(255, 165, 2, 0.5);
+    color: #fde68a;
+}
+.ladder-node.current {
+    background: rgba(255, 71, 87, 0.22);
+    border-color: var(--color-red);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 71, 87, 0.35);
+}
+
+/* Live Wargame Bridge Card */
+.bridge-card {
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.24), rgba(30, 58, 138, 0.28));
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.bridge-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #bae6fd;
+    margin-bottom: 4px;
+}
+.bridge-params {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+.btn-bridge-launch {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.32);
+    transition: transform 0.15s, filter 0.15s;
+}
+.btn-bridge-launch:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+/* 6-Domain Risk Bars */
+.compact-panel { padding: 14px 16px; }
+.domain-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.domain-bar-item {
+    background: rgba(13, 19, 34, 0.65);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+.domain-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.axis-pill-mini {
+    font-size: 0.62rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+.axis-pill-mini.quarantine { background: rgba(255,165,2,0.18); color: #fcd34d; }
+.axis-pill-mini.invasion { background: rgba(255,71,87,0.20); color: #fca5a5; }
+.axis-pill-mini.both { background: rgba(0,210,211,0.18); color: #a5f3fc; }
+
+.btn-preset.active-preset {
+    border-color: var(--color-yellow);
+    color: #fde68a;
+    background: rgba(255, 165, 2, 0.16);
+}
+
+/* Map Layer Toggles */
+.map-layer-toggles {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.layer-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: rgba(13, 19, 34, 0.8);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.layer-btn.active {
+    background: rgba(0, 210, 211, 0.18);
+    border-color: var(--color-cyan);
+    color: #fff;
+}
+
+/* Country 2026 KPI */
+.country-kpi {
+    display: block;
+    font-size: 0.7rem;
+    color: #7dd3fc;
+    margin-top: 2px;
+}
+
+/* Simulator Layout with Decision History */
+.sim-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 18px;
+    margin-top: 14px;
+}
+.sim-history-card {
+    background: rgba(13, 19, 34, 0.78);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px;
+}
+.sim-history-card h4 {
+    font-size: 0.86rem;
+    color: var(--color-cyan);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sim-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+.sim-hist-item {
+    background: rgba(18, 27, 45, 0.75);
+    border-left: 3px solid var(--color-cyan);
+    border-radius: 5px;
+    padding: 7px 9px;
+    font-size: 0.74rem;
+}
+.sim-hist-item strong { display: block; color: #fde68a; font-size: 0.7rem; margin-bottom: 2px; }
+
+@media (max-width: 1100px) {
+    .intel-ticker-bar { grid-template-columns: repeat(2, 1fr); }
+    .dual-axis-panel, .domain-bars-grid, .sim-layout-grid { grid-template-columns: 1fr; }
+    .ladder-steps { grid-template-columns: repeat(2, 1fr); }
+}

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WarOfAsia 亞太戰略兵推與動態預警模擬器</title>
+    <title>WarOfAsia 2026 亞太戰略兵推與雙軸動態預警模擬器</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,94 +13,145 @@
         <div class="header-title-box">
             <div class="command-logo">⚔️</div>
             <div class="command-title">
-                <h1>WarOfAsia 亞太戰略兵推與動態預警模擬器</h1>
-                <p>East Asia Geopolitical Conflict & Whole-of-Society Defense Simulator</p>
+                <h1>WarOfAsia 亞太戰略兵推與雙軸動態預警模擬器 <span class="ver-pill">2026 Q4</span></h1>
+                <p>Dual-Axis Immediate Warning (Axis A 海上隔離 / Axis B 全面登陸) × Whole-of-Society Defense × v3.0 Wargame Bridge</p>
             </div>
         </div>
         <div class="header-status-box">
             <div class="status-badge" id="system-status">
                 <span class="dot"></span>
-                <span id="status-text">系統運作中 - DEFCON 4 (常態警戒)</span>
+                <span id="status-text">2026 Q4 基準 — ORANGE (灰帶常態)</span>
             </div>
             <div class="quick-links">
-                <a href="../index.html" class="quick-doc-btn" style="text-decoration:none;">🏠 平台總首頁</a>
-                <a href="../wargame/index.html" class="quick-doc-btn" style="text-decoration:none; border-color:var(--color-yellow); color:#fde68a; background:rgba(245,158,11,0.16);">🎮 多戰區六邊形模擬戰</a>
-                <button class="quick-doc-btn" data-title="專案說明文件 (README.md)" data-path="README.md">📖 閱讀 README</button>
-                <button class="quick-doc-btn" data-title="專案目錄與檔案導覽地圖" data-path="專案目錄與檔案導覽地圖.md">🗺️ 檔案總地圖</button>
-                <button class="quick-doc-btn" data-title="亞太區域兵推與防衛架構 綜合整合報告" data-path="亞太區域兵推與防衛架構_綜合整合報告.md">📄 萬字綜合報告</button>
-                <a href="https://github.com/t985026/WarOfAsia" target="_blank" rel="noopener noreferrer" class="github-link">
-                    <svg height="15" width="15" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-2px; margin-right:4px;">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                    </svg>GitHub 專案庫
-                </a>
+                <a href="../index.html" class="quick-doc-btn" style="text-decoration:none;">🏠 總首頁</a>
+                <a href="../wargame/index.html" class="quick-doc-btn" style="text-decoration:none; border-color:var(--color-yellow); color:#fde68a; background:rgba(245,158,11,0.16);">🎮 v3.0 寫實六邊形兵推</a>
+                <button class="quick-doc-btn" data-title="臺海 72 小時雙軸即時預警儀表板 (Report C)" data-path="烏俄戰爭/12-Taiwan-Strait-72h-Immediate-Warning-Dashboard.md">📡 72h 雙軸報告</button>
+                <button class="quick-doc-btn" data-title="2026 年度亞太與全球軍力情勢總更新報告" data-path="專題研究/2026年度亞太與全球軍力情勢總更新報告.md">📊 2026 軍力總報</button>
+                <button class="quick-doc-btn" data-title="亞太區域兵推與防衛架構 綜合整合報告" data-path="亞太區域兵推與防衛架構_綜合整合報告.md">📄 綜合報告</button>
+                <a href="https://github.com/t985026/WarOfAsia" target="_blank" rel="noopener noreferrer" class="github-link">GitHub</a>
             </div>
         </div>
     </header>
 
+    <!-- 2026 Q4 統一軍力與情勢快報條 (由 shared/force-data-2026.js 動態渲染) -->
+    <section class="intel-ticker-bar" id="intel-ticker-bar">
+        <!-- JS 動態載入 2026 Q4 四大核心 KPI -->
+    </section>
+
     <!-- 戰略功能頁籤導覽 Bar -->
     <nav class="nav-tabs-bar">
-        <button class="nav-tab active" data-tab="tab-dashboard">🚨 預警與戰情儀表板</button>
-        <button class="nav-tab" data-tab="tab-map">🗺️ 亞太戰術態勢地圖</button>
-        <button class="nav-tab" data-tab="tab-timeline">🌐 四國聯合兵棋時間軸 (T-90 ~ T+30)</button>
-        <button class="nav-tab" data-tab="tab-library">🔬 專題研究與劇本圖書館</button>
-        <button class="nav-tab" data-tab="tab-simulator">⚔️ 戰略決策樹兵推模擬器</button>
+        <button class="nav-tab active" data-tab="tab-dashboard">🚨 雙軸預警與戰情儀表板</button>
+        <button class="nav-tab" data-tab="tab-map">🗺️ 亞太戰術態勢與飛彈覆蓋圖</button>
+        <button class="nav-tab" data-tab="tab-timeline">🌐 四國聯合兵棋時間軸 (T-90d ~ T+30d)</button>
+        <button class="nav-tab" data-tab="tab-library">🔬 預警模型與專題圖書館 (15)</button>
+        <button class="nav-tab" data-tab="tab-simulator">⚔️ 戰略決策樹兵推模擬器 (5想定)</button>
     </nav>
 
     <!-- 主內容區域 -->
     <div class="tab-content-wrapper">
 
-        <!-- ==================== TAB 1: 預警與戰情儀表板 ==================== -->
+        <!-- ==================== TAB 1: 雙軸預警與戰情儀表板 ==================== -->
         <main class="dashboard-container tab-pane active" id="tab-dashboard">
 
-            <!-- 左欄：36項預警指標控制台 -->
+            <!-- 左欄：36項雙軸預警指標控制台 -->
             <section class="panel-card left-panel">
                 <div class="panel-header">
-                    <h2>🚨 36 項預警指標控制台</h2>
-                    <button class="btn-toggle" id="btn-reset-all" style="flex:none; padding:4px 10px;">全部重置</button>
+                    <h2>🚨 36 項雙軸預警指標控制台</h2>
+                    <button class="btn-toggle" id="btn-reset-all" style="flex:none; padding:4px 10px;">重置全綠</button>
                 </div>
 
-                <!-- 指標即時統計晶片與一鍵情境預設 -->
+                <!-- 指標即時統計與 5 組情境預設 -->
                 <div class="metric-summary-toolbar">
                     <div class="summary-chips-row">
-                        <span class="chip green" id="chip-green-count">🟢 綠燈: 36</span>
+                        <span class="chip green" id="chip-green-count">🟢 綠燈: 0</span>
                         <span class="chip yellow" id="chip-yellow-count">🟡 黃燈: 0</span>
                         <span class="chip red" id="chip-red-count">🔴 紅燈: 0</span>
                     </div>
                     <div class="preset-buttons-row">
-                        <span class="preset-label">⚡ 快速情境：</span>
-                        <button class="btn-preset" data-preset="normal">🟢 平時常態</button>
-                        <button class="btn-preset" data-preset="grayzone">🟡 灰帶升級</button>
-                        <button class="btn-preset" data-preset="crisis">🔴 全面危機</button>
+                        <span class="preset-label">⚡ 情境預設：</span>
+                        <button class="btn-preset active-preset" data-preset="baseline2026" title="載入 2026 Q4 公開實況基準 (Axis A ORANGE / Axis B ORANGE-LOW)">🟠 2026 Q4 實況</button>
+                        <button class="btn-preset" data-preset="normal">🟢 背景常態</button>
+                        <button class="btn-preset" data-preset="quarantine" title="Axis A 海警強制登檢、航商停保與海纜斷裂">⚓ 海上隔離</button>
+                        <button class="btn-preset" data-preset="crisis" title="Axis A+B 雙軸收斂：T-72h 最後臨戰狀態">🔴 雙軸臨戰</button>
+                        <button class="btn-preset" data-preset="dualtheater" title="臺海危機疊加俄朝外溢朝鮮半島第二戰場">⚡ 半島雙戰場</button>
                     </div>
-                    <div style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">
-                        💡 註：危機指數採累積門檻機制，符合數項關鍵核心條件即觸發 100% 危機，極限可超越 100%。
+                    <div style="font-size:0.71rem; color:var(--text-secondary); margin-top:2px;">
+                        💡 依 Report C 雙軸框架：區分 <strong>Axis A 海上隔離</strong> 與 <strong>Axis B 全面登陸</strong>，紅/黑燈代表實體準備收斂而非開戰機率百分比。
                     </div>
                 </div>
 
-                <!-- 分類篩選列 -->
+                <!-- 分類與雙軸篩選列 -->
                 <div class="metric-category-filters" id="metric-cat-filters">
                     <button class="metric-cat-btn active" data-cat="all">全部 (36)</button>
+                    <button class="metric-cat-btn" data-cat="axis-a">Axis A 隔離</button>
+                    <button class="metric-cat-btn" data-cat="axis-b">Axis B 登陸</button>
                     <button class="metric-cat-btn" data-cat="military">軍事動員</button>
                     <button class="metric-cat-btn" data-cat="economy">經濟物資</button>
                     <button class="metric-cat-btn" data-cat="infowar">資訊認知</button>
-                    <button class="metric-cat-btn" data-cat="diplomatic">外交國際法</button>
+                    <button class="metric-cat-btn" data-cat="diplomatic">外交法律</button>
                     <button class="metric-cat-btn" data-cat="space">太空電磁</button>
                     <button class="metric-cat-btn" data-cat="society">社會民心</button>
                 </div>
 
                 <div class="warning-controls-list" id="warning-list-container">
-                    <!-- JS 動態渲染指標卡片 -->
+                    <!-- JS 動態渲染 36 項指標 -->
                 </div>
             </section>
 
-            <!-- 中欄：兵推動態模擬器與指標儀表 -->
+            <!-- 中欄：雙軸看板、五階轉換門檻、六維風險與兵推橋接 -->
             <section class="center-grid">
 
-                <!-- 紅藍方攻防即時分數卡 -->
+                <!-- 雙軸即時預警看板 (Report C: Axis A vs Axis B) -->
+                <div class="dual-axis-panel">
+                    <div class="axis-card" id="axis-a-card">
+                        <div class="axis-top">
+                            <span class="axis-tag">AXIS A｜海上行政／執法隔離軸</span>
+                            <span class="axis-level-badge orange" id="axis-a-badge">🟠 ORANGE</span>
+                        </div>
+                        <div class="axis-score-row">
+                            <strong id="axis-a-percent">0%</strong>
+                            <span id="axis-a-status">海警常態巡查與法律敘事已存在；尚未見強制扣押</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" id="axis-a-fill" style="width: 30%; background: var(--color-yellow);"></div>
+                        </div>
+                    </div>
+
+                    <div class="axis-card" id="axis-b-card">
+                        <div class="axis-top">
+                            <span class="axis-tag">AXIS B｜全面兩棲登陸突擊軸</span>
+                            <span class="axis-level-badge orange" id="axis-b-badge">🟠 ORANGE-LOW</span>
+                        </div>
+                        <div class="axis-score-row">
+                            <strong id="axis-b-percent">0%</strong>
+                            <span id="axis-b-status">能力成熟 (Ro-Ro/浮動棧橋)，尚未見大規模實體動員</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" id="axis-b-fill" style="width: 22%; background: var(--color-yellow);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 五階轉換門檻儀表 (Capability -> Execution) -->
+                <div class="ladder-card">
+                    <div class="ladder-title">
+                        <span>📈 威脅轉換五階門檻（俄烏前奏實證模型）</span>
+                        <span id="ladder-active-text" style="color:var(--color-cyan);">當前：能力與灰帶施壓</span>
+                    </div>
+                    <div class="ladder-steps" id="ladder-steps">
+                        <div class="ladder-node" data-step="1"><span>1. Capability</span><small>戰役能力</small></div>
+                        <div class="ladder-node" data-step="2"><span>2. Mobilization</span><small>實體動員</small></div>
+                        <div class="ladder-node" data-step="3"><span>3. Forward</span><small>多向集結</small></div>
+                        <div class="ladder-node" data-step="4"><span>4. Tactical</span><small>戰術編隊</small></div>
+                        <div class="ladder-node" data-step="5"><span>5. Execution</span><small>即時執行</small></div>
+                    </div>
+                </div>
+
+                <!-- 紅藍攻防分數 ＋ 一鍵匯入 v3.0 兵推橋接卡 -->
                 <div class="scores-summary-card">
                     <div class="score-box red-team">
                         <div class="score-header">
-                            <span>🇨🇳 紅方攻勢壓力指數</span>
+                            <span>🇨🇳 紅方綜合壓力指數</span>
                             <span id="red-score-percent">0%</span>
                         </div>
                         <div class="score-value" id="red-score-num">0</div>
@@ -111,111 +162,120 @@
 
                     <div class="score-box blue-team">
                         <div class="score-header">
-                            <span>🇹🇼🇯🇵🇰🇷 藍方國家韌性得分</span>
+                            <span>🇹🇼 藍方防衛韌性餘裕</span>
                             <span id="blue-score-percent">100%</span>
                         </div>
-                        <div class="score-value" id="blue-score-num">100</div>
+                        <div class="score-value" id="blue-score-num">1000</div>
                         <div class="progress-bar-bg">
                             <div class="progress-fill blue" id="blue-progress-fill" style="width: 100%;"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 階段式兵推演練步進器 -->
+                <!-- 預警 → v3.0 六邊形實戰兵推 即時橋接卡片 -->
+                <div class="bridge-card">
+                    <div class="bridge-info">
+                        <div class="bridge-title">🔗 前導預警 → v3.0 實戰兵推即時橋接 (Live Inject Bridge)</div>
+                        <div class="bridge-params" id="bridge-params-preview">
+                            載入預警同步參數中...
+                        </div>
+                    </div>
+                    <button class="btn-bridge-launch" id="btn-launch-wargame">🚀 帶入當前預警開戰 →</button>
+                </div>
+
+                <!-- 六大維度分類風險矩陣 -->
+                <div class="panel-card compact-panel">
+                    <div class="panel-header" style="margin-bottom:10px; padding-bottom:6px;">
+                        <h2>📊 六大領域預警風險分布 (Domain Risk Matrix)</h2>
+                    </div>
+                    <div class="domain-bars-grid" id="domain-bars-container">
+                        <!-- JS 動態渲染 6 大領域條 -->
+                    </div>
+                </div>
+
+                <!-- 6 階段兵推演練步進器 -->
                 <div class="scenario-stepper">
-                    <div class="stepper-header">🎯 2027 臺海危機與演練階段步進器</div>
-                    <div class="stepper-steps" id="stepper-cards">
-                        <!-- JS 動態渲染 3 階段卡片 -->
-                    </div>
-                    <div class="scenario-active-display" id="scenario-desc-box">
-                        載入演練階段說明中...
-                    </div>
+                    <div class="stepper-header">🎯 2026–2027 臺海危機六階段演進步進器</div>
+                    <div class="stepper-steps" id="stepper-cards"></div>
+                    <div class="scenario-active-display" id="scenario-desc-box"></div>
                 </div>
 
                 <!-- 區域外溢風險雙軸 -->
                 <div class="spillover-grid">
                     <div class="spillover-card">
-                        <div class="spillover-title">🇯🇵 日本西南諸島連動風險</div>
-                        <div class="spillover-val" id="jp-spillover-val" style="color:var(--color-yellow);">低 (10%)</div>
+                        <div class="spillover-title">🇯🇵 日本西南諸島與 JJOC 連動風險</div>
+                        <div class="spillover-val" id="jp-spillover-val" style="color:var(--color-yellow);">常態 (10%)</div>
                         <div class="progress-bar-bg">
                             <div class="progress-fill" id="jp-progress-fill" style="width: 10%; background: var(--color-yellow);"></div>
                         </div>
                     </div>
-
                     <div class="spillover-card">
-                        <div class="spillover-title">🇰🇷 朝鮮半島第二戰場風險</div>
-                        <div class="spillover-val" id="kr-spillover-val" style="color:var(--color-yellow);">低 (10%)</div>
+                        <div class="spillover-title">🇰🇷 朝鮮半島 DMZ 與俄朝外溢風險</div>
+                        <div class="spillover-val" id="kr-spillover-val" style="color:var(--color-yellow);">常態 (10%)</div>
                         <div class="progress-bar-bg">
                             <div class="progress-fill" id="kr-progress-fill" style="width: 10%; background: var(--color-yellow);"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 模組快速檢索與四國卡片 -->
+                <!-- 四國 2026 實況戰略對照 -->
                 <div class="panel-card">
                     <div class="panel-header">
-                        <h2>🌏 區域專題數據對照</h2>
+                        <h2>🌏 四國 2026 Q4 實況與核心檔案索引</h2>
                     </div>
-                    <div class="countries-grid" id="countries-container">
-                        <!-- JS 動態渲染四國數據卡片 -->
-                    </div>
+                    <div class="countries-grid" id="countries-container"></div>
                 </div>
 
             </section>
 
-            <!-- 右欄：受限附件處方與防衛對策 -->
+            <!-- 右欄：受限附件處方與 2026 情勢重點 -->
             <section class="panel-card right-panel">
                 <div class="panel-header">
-                    <h2>🛡️ 受限附件對策觸發器</h2>
+                    <h2>🛡️ 受限附件 A–G 應變處方</h2>
                 </div>
-                <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:12px;">
-                    當紅方壓力與危機分數達到門檻，自動觸發藍方附件應變處方：
+                <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:10px;">
+                    依據 36 項預警分數自動切換藍方應變處方（已同步 2026 海纜法制與 LEO 備援）：
                 </p>
-                <div class="annex-list" id="annex-list-container">
-                    <!-- JS 動態渲染受限附件處方卡片 -->
-                </div>
+                <div class="annex-list" id="annex-list-container"></div>
             </section>
 
         </main>
 
-        <!-- ==================== TAB 2: 亞太戰術態勢地圖 (Situation Map) ==================== -->
+        <!-- ==================== TAB 2: 亞太戰術態勢與飛彈覆蓋地圖 ==================== -->
         <div class="tab-pane single-pane-container" id="tab-map">
             <div class="panel-card full-width-card">
-                <div class="panel-header">
-                    <h2>🗺️ 亞太區域地緣衝突與戰術態勢地圖 (Asia-Pacific Situation Map)</h2>
-                    <div class="map-legend-bar">
-                        <span class="legend-item"><span class="legend-dot red"></span> 🔴 紅方主攻/前緣封鎖</span>
-                        <span class="legend-item"><span class="legend-dot blue"></span> 🇹🇼 臺灣全社會防禦網</span>
-                        <span class="legend-item"><span class="legend-dot yellow"></span> 🇯🇵 日本西南諸島樞紐</span>
-                        <span class="legend-item"><span class="legend-dot green"></span> 🇰🇷 韓國與 DMZ 第一線</span>
-                        <span class="legend-item"><span class="legend-dot cyan"></span> 🇺🇸 美軍印太第一/二島鏈</span>
+                <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
+                    <h2>🗺️ 2026 亞太戰術態勢、火箭軍射程與第一島鏈聯防地圖</h2>
+                    <div class="map-layer-toggles">
+                        <button class="layer-btn active" id="map-toggle-missiles">🚀 火箭軍射程弧 (DF-16/17/21D/26)</button>
+                        <button class="layer-btn active" id="map-toggle-cables">🔌 海纜與登陸站</button>
+                        <button class="layer-btn active" id="map-toggle-chains">🛡️ 第一／二島鏈</button>
                     </div>
                 </div>
 
                 <div class="map-dashboard-grid">
-                    <!-- SVG 地圖繪製區 -->
+                    <!-- 升級版 SVG 地圖繪製區 -->
                     <div class="map-viewport-card">
                         <svg class="asia-svg-map" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <radialGradient id="oceanGrad" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#0a1224" />
+                                <radialGradient id="oceanGrad" cx="50%" cy="50%" r="55%">
+                                    <stop offset="0%" stop-color="#0a182d" />
                                     <stop offset="100%" stop-color="#050811" />
                                 </radialGradient>
                                 <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
-                                    <feGaussianBlur stdDeviation="6" result="blur" />
+                                    <feGaussianBlur stdDeviation="5" result="blur" />
                                     <feComposite in="SourceGraphic" in2="blur" operator="over" />
                                 </filter>
                                 <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
-                                    <feGaussianBlur stdDeviation="6" result="blur" />
+                                    <feGaussianBlur stdDeviation="5" result="blur" />
                                     <feComposite in="SourceGraphic" in2="blur" operator="over" />
                                 </filter>
                             </defs>
 
-                            <!-- 海洋背景 -->
                             <rect width="1000" height="650" fill="url(#oceanGrad)" />
 
-                            <!-- 網格與緯度線 -->
-                            <g stroke="rgba(0, 210, 211, 0.07)" stroke-width="1" stroke-dasharray="4,4">
+                            <!-- 經緯度參考網格 -->
+                            <g stroke="rgba(0, 210, 211, 0.08)" stroke-width="1" stroke-dasharray="4,4">
                                 <line x1="0" y1="130" x2="1000" y2="130" />
                                 <line x1="0" y1="260" x2="1000" y2="260" />
                                 <line x1="0" y1="390" x2="1000" y2="390" />
@@ -226,79 +286,82 @@
                                 <line x1="800" y1="0" x2="800" y2="650" />
                             </g>
 
-                            <!-- 陸地與島鏈輪廓示意圖 -->
-                            <!-- 中國大陸 -->
-                            <path d="M 50,80 Q 220,90 350,150 T 430,380 T 300,550 T 50,600 Z" fill="rgba(255, 71, 87, 0.08)" stroke="rgba(255, 71, 87, 0.25)" stroke-width="1.5" />
-                            <!-- 朝鮮半島 -->
-                            <path d="M 430,110 Q 480,100 500,160 T 480,240 T 440,200 Z" fill="rgba(46, 213, 115, 0.08)" stroke="rgba(46, 213, 115, 0.3)" stroke-width="1.5" />
-                            <!-- 日本本土 -->
-                            <path d="M 550,80 Q 650,100 720,180 T 640,260 T 540,160 Z" fill="rgba(255, 165, 2, 0.08)" stroke="rgba(255, 165, 2, 0.3)" stroke-width="1.5" />
-                            <!-- 西南諸島 (沖繩/石垣/與那國) -->
-                            <path d="M 480,310 L 530,350 L 560,390" fill="none" stroke="rgba(255, 165, 2, 0.5)" stroke-width="2" stroke-dasharray="3,3" />
-                            <!-- 臺灣本島 -->
-                            <path d="M 430,380 Q 455,395 448,460 Q 425,465 430,380 Z" fill="rgba(30, 144, 255, 0.25)" stroke="rgba(0, 210, 211, 0.8)" stroke-width="2" filter="url(#glowCyan)" />
-                            <!-- 菲律賓群島 -->
-                            <path d="M 430,510 Q 480,530 460,630 T 410,580 Z" fill="rgba(0, 210, 211, 0.08)" stroke="rgba(0, 210, 211, 0.3)" stroke-width="1.5" />
+                            <!-- 陸地輪廓 -->
+                            <path d="M 40,60 Q 240,80 355,155 T 415,370 T 290,540 T 40,600 Z" fill="rgba(255, 71, 87, 0.08)" stroke="rgba(255, 71, 87, 0.30)" stroke-width="1.5" />
+                            <path d="M 435,105 Q 485,100 502,160 T 482,238 T 442,195 Z" fill="rgba(46, 213, 115, 0.09)" stroke="rgba(46, 213, 115, 0.35)" stroke-width="1.5" />
+                            <path d="M 555,80 Q 655,100 720,180 T 640,260 T 545,160 Z" fill="rgba(255, 165, 2, 0.09)" stroke="rgba(255, 165, 2, 0.35)" stroke-width="1.5" />
+                            <path d="M 485,320 L 535,355 L 575,382" fill="none" stroke="rgba(45, 212, 191, 0.65)" stroke-width="2.5" stroke-dasharray="4,3" />
+                            <path d="M 432,378 Q 456,396 449,458 Q 427,462 432,378 Z" fill="rgba(30, 144, 255, 0.28)" stroke="#00d2d3" stroke-width="2" filter="url(#glowCyan)" />
+                            <path d="M 432,515 Q 485,535 462,628 T 412,580 Z" fill="rgba(0, 210, 211, 0.08)" stroke="rgba(0, 210, 211, 0.32)" stroke-width="1.5" />
 
-                            <!-- 第一島鏈防線 (First Island Chain) -->
-                            <path d="M 680,160 Q 560,330 450,420 T 450,560" fill="none" stroke="rgba(0, 210, 211, 0.5)" stroke-width="2" stroke-dasharray="6,4" />
-                            <text x="690" y="150" fill="var(--color-cyan)" font-size="11" font-weight="bold">第一島鏈 (First Island Chain)</text>
+                            <!-- 圖層 1：火箭軍短/中/中遠程飛彈射程覆蓋弧線 (以江西/福建 61 基地為圓心 310,365) -->
+                            <g id="svg-layer-missiles">
+                                <circle cx="310" cy="365" r="155" fill="rgba(248,113,113,0.05)" stroke="rgba(248,113,113,0.65)" stroke-width="1.5" stroke-dasharray="5,4" />
+                                <text x="380" y="232" fill="#fca5a5" font-size="10" font-weight="bold">DF-16 SRBM (~950 km)</text>
+                                <circle cx="310" cy="365" r="295" fill="none" stroke="rgba(251,146,60,0.55)" stroke-width="1.5" stroke-dasharray="7,5" />
+                                <text x="495" y="138" fill="#fdba74" font-size="10" font-weight="bold">DF-17 HGV / DF-21D (~1,650–2,000 km)</text>
+                                <circle cx="310" cy="365" r="535" fill="none" stroke="rgba(244,63,94,0.45)" stroke-width="1.6" stroke-dasharray="9,6" />
+                                <text x="720" y="96" fill="#fda4af" font-size="10" font-weight="bold">DF-26 IRBM (~4,000 km 覆蓋沖繩與關島)</text>
+                            </g>
 
-                            <!-- 第二島鏈 (關島方向) -->
-                            <path d="M 850,220 Q 820,380 810,520" fill="none" stroke="rgba(30, 144, 255, 0.4)" stroke-width="1.5" stroke-dasharray="4,4" />
-                            <text x="820" y="210" fill="var(--color-blue)" font-size="11">第二島鏈 (Guam Axis)</text>
+                            <!-- 圖層 2：第一島鏈與第二島鏈 -->
+                            <g id="svg-layer-chains">
+                                <path d="M 685,155 Q 565,330 450,420 T 450,565" fill="none" stroke="rgba(0, 210, 211, 0.55)" stroke-width="2" stroke-dasharray="6,4" />
+                                <text x="692" y="148" fill="var(--color-cyan)" font-size="11" font-weight="bold">第一島鏈 (First Island Chain)</text>
+                                <path d="M 855,215 Q 825,380 812,530" fill="none" stroke="rgba(30, 144, 255, 0.45)" stroke-width="1.6" stroke-dasharray="4,4" />
+                                <text x="820" y="205" fill="#70a1ff" font-size="11">第二島鏈 (Guam Axis)</text>
+                            </g>
 
-                            <!-- 動態打擊/海纜虛線連線 -->
-                            <line x1="380" y1="360" x2="435" y2="410" stroke="rgba(255, 71, 87, 0.6)" stroke-width="2" stroke-dasharray="5,5" />
-                            <line x1="440" y1="420" x2="520" y2="350" stroke="rgba(0, 210, 211, 0.6)" stroke-width="2" stroke-dasharray="3,3" />
+                            <!-- 圖層 3：海纜骨幹與登陸站 -->
+                            <g id="svg-layer-cables">
+                                <path d="M 442,395 Q 520,350 610,235" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,3" />
+                                <path d="M 445,442 Q 580,455 810,450" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3,3" />
+                                <path d="M 438,448 Q 430,505 442,560" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3" />
+                                <rect x="454" y="385" width="76" height="16" rx="3" fill="rgba(6, 182, 212, 0.25)" stroke="#00d2d3" stroke-width="1" />
+                                <text x="460" y="396" fill="#a5f3fc" font-size="9">14條海纜登陸站</text>
+                            </g>
 
-                            <!-- 關鍵戰術互動節點 Cards / Markers -->
-                            <!-- 節點 1: 臺灣海峽主防線 -->
+                            <!-- 7 大互動戰術節點 -->
                             <g class="map-node" data-node="taiwan">
-                                <circle cx="440" cy="420" r="14" fill="rgba(30, 144, 255, 0.3)" stroke="#00d2d3" stroke-width="2" />
-                                <circle cx="440" cy="420" r="6" fill="#00d2d3" class="pulse-dot" />
-                                <text x="458" y="424" fill="#ffffff" font-size="12" font-weight="bold">🇹🇼 臺灣防衛海峽核心</text>
+                                <circle cx="440" cy="418" r="14" fill="rgba(30, 144, 255, 0.3)" stroke="#00d2d3" stroke-width="2" />
+                                <circle cx="440" cy="418" r="6" fill="#00d2d3" class="pulse-dot" />
+                                <text x="458" y="422" fill="#ffffff" font-size="12" font-weight="bold">🇹🇼 臺灣本島防衛與佳山／樂山</text>
                             </g>
 
-                            <!-- 節點 2: 東部戰區火箭軍與東部艦隊 -->
                             <g class="map-node" data-node="china">
-                                <circle cx="340" cy="360" r="14" fill="rgba(255, 71, 87, 0.3)" stroke="#ff4757" stroke-width="2" filter="url(#glowRed)" />
-                                <circle cx="340" cy="360" r="6" fill="#ff4757" class="pulse-dot-red" />
-                                <text x="210" y="364" fill="#ff4757" font-size="12" font-weight="bold">🇨🇳 東部戰區/火箭軍前緣</text>
+                                <circle cx="310" cy="365" r="15" fill="rgba(255, 71, 87, 0.32)" stroke="#ff4757" stroke-width="2" filter="url(#glowRed)" />
+                                <circle cx="310" cy="365" r="6" fill="#ff4757" class="pulse-dot-red" />
+                                <text x="145" y="369" fill="#ff6b81" font-size="12" font-weight="bold">🇨🇳 東部戰區／61基地 (332艦)</text>
                             </g>
 
-                            <!-- 節點 3: 日本西南諸島 (與那國/宮古/石垣) -->
+                            <g class="map-node" data-node="bashi">
+                                <circle cx="436" cy="476" r="10" fill="rgba(45, 212, 191, 0.28)" stroke="#2dd4bf" stroke-width="1.8" />
+                                <circle cx="436" cy="476" r="4.5" fill="#2dd4bf" />
+                                <text x="452" y="480" fill="#99f6e4" font-size="11" font-weight="bold">🐬 巴士海峽／水下伏擊區</text>
+                            </g>
+
                             <g class="map-node" data-node="japan">
-                                <circle cx="510" cy="360" r="12" fill="rgba(255, 165, 2, 0.3)" stroke="#ffa502" stroke-width="2" />
-                                <circle cx="510" cy="360" r="5" fill="#ffa502" />
-                                <text x="528" y="364" fill="#ffa502" font-size="12" font-weight="bold">🇯🇵 沖繩/西南諸島防線</text>
+                                <circle cx="535" cy="355" r="12" fill="rgba(45, 212, 191, 0.3)" stroke="#2dd4bf" stroke-width="2" />
+                                <circle cx="535" cy="355" r="5" fill="#2dd4bf" />
+                                <text x="552" y="359" fill="#fde68a" font-size="12" font-weight="bold">🇯🇵 沖繩嘉手納／JJOC 先島防線</text>
                             </g>
 
-                            <!-- 節點 4: 朝鮮半島 DMZ 戰場 -->
                             <g class="map-node" data-node="korea">
                                 <circle cx="475" cy="180" r="12" fill="rgba(46, 213, 115, 0.3)" stroke="#2ed573" stroke-width="2" />
                                 <circle cx="475" cy="180" r="5" fill="#2ed573" />
-                                <text x="492" y="184" fill="#2ed573" font-size="12" font-weight="bold">🇰🇷 朝鮮半島/DMZ 雙重戰場</text>
+                                <text x="492" y="184" fill="#2ed573" font-size="12" font-weight="bold">🇰🇷 韓國 KF-21／俄朝外溢 DMZ</text>
                             </g>
 
-                            <!-- 節點 5: 南海島礁與巴林塘海峽 -->
                             <g class="map-node" data-node="scs">
-                                <circle cx="420" cy="530" r="12" fill="rgba(0, 210, 211, 0.3)" stroke="#00d2d3" stroke-width="2" />
-                                <circle cx="420" cy="530" r="5" fill="#00d2d3" />
-                                <text x="438" y="534" fill="#00d2d3" font-size="12" font-weight="bold">🇵🇭 南海/巴士海峽航道</text>
+                                <circle cx="422" cy="542" r="12" fill="rgba(0, 210, 211, 0.3)" stroke="#00d2d3" stroke-width="2" />
+                                <circle cx="422" cy="542" r="5" fill="#00d2d3" />
+                                <text x="438" y="546" fill="#00d2d3" font-size="12" font-weight="bold">🇵🇭 南海仁愛礁／黃岩島 MDT</text>
                             </g>
 
-                            <!-- 節點 6: 關島與美軍第七艦隊基地 -->
                             <g class="map-node" data-node="guam">
                                 <circle cx="810" cy="450" r="12" fill="rgba(30, 144, 255, 0.3)" stroke="#1e90ff" stroke-width="2" />
                                 <circle cx="810" cy="450" r="5" fill="#1e90ff" />
-                                <text x="828" y="454" fill="#1e90ff" font-size="12" font-weight="bold">🇺🇸 關島 (Guam / CSG-5)</text>
-                            </g>
-
-                            <!-- 戰術海纜登陸點 標示 -->
-                            <g transform="translate(440, 395)">
-                                <rect width="52" height="16" rx="3" fill="rgba(0, 210, 211, 0.2)" stroke="#00d2d3" stroke-width="1" />
-                                <text x="6" y="12" fill="#00d2d3" font-size="9">淡水/頭城</text>
+                                <text x="826" y="454" fill="#70a1ff" font-size="12" font-weight="bold">🇺🇸 關島／美軍第七艦隊軸</text>
                             </g>
                         </svg>
                     </div>
@@ -306,26 +369,26 @@
                     <!-- 地圖節點動態分析面板 -->
                     <div class="map-info-panel" id="map-info-panel">
                         <div class="info-header">
-                            <span class="info-tag">地緣戰術動態</span>
-                            <h3 id="map-info-title">點擊地圖戰術節點以查看即態勢與動態預警</h3>
+                            <span class="info-tag">2026 Q4 地緣戰術動態</span>
+                            <h3 id="map-info-title">點擊地圖戰術節點檢視最新 2026 部署與飛彈威脅</h3>
                         </div>
                         <div class="info-body" id="map-info-body">
                             <p style="color:var(--text-secondary);">
-                                亞太戰術態勢地圖整合四大區域戰略節點、海纜登陸站與第一島鏈聯防部署。
-                                點擊地圖上的紅/藍/黃/綠色節點，即可獲取對應戰區的即時防衛準備、紅方威脅動向與潛在衝突外溢評估。
+                                亞太態勢地圖整合 2026 Q4 公開軍力數據、火箭軍短／中／中遠程飛彈覆蓋弧線、14 條國際海纜與第一／二島鏈節點。
+                                點擊左側任意節點即可查閱該戰區最新實況、兵推關鍵數據並快速前往實戰六邊形兵推。
                             </p>
                             <div class="map-stats-summary" style="margin-top:16px;">
                                 <div class="stat-mini-card">
-                                    <span class="stat-lbl">海纜登陸站防護</span>
-                                    <span class="stat-val color-cyan">14條 / 3站</span>
+                                    <span class="stat-lbl">目前 Axis A / Axis B</span>
+                                    <span class="stat-val color-yellow" id="map-live-axes">ORANGE / ORANGE-LOW</span>
                                 </div>
                                 <div class="stat-mini-card">
-                                    <span class="stat-lbl">預警反應時間</span>
-                                    <span class="stat-val color-yellow">12 ~ 72 小時</span>
+                                    <span class="stat-lbl">海纜法制與備援</span>
+                                    <span class="stat-val color-cyan">14條 / 2026修法+LEO</span>
                                 </div>
                                 <div class="stat-mini-card">
-                                    <span class="stat-lbl">第一島鏈同盟鏈路</span>
-                                    <span class="stat-val color-green">GSOMIA + LEO 備援</span>
+                                    <span class="stat-lbl">美日聯防介面</span>
+                                    <span class="stat-val color-green">JJOC + USFJ + 12式ER</span>
                                 </div>
                             </div>
                         </div>
@@ -334,92 +397,83 @@
             </div>
         </div>
 
-        <!-- ==================== TAB 3: 四國聯合兵棋時間軸 (Timeline Player) ==================== -->
+        <!-- ==================== TAB 3: 四國聯合兵棋時間軸 ==================== -->
         <div class="tab-pane single-pane-container" id="tab-timeline">
             <div class="panel-card full-width-card">
                 <div class="panel-header">
-                    <h2>🌐 四國聯合兵棋統合動態時間軸 (T-90 ~ T+30 Timeline Player)</h2>
+                    <h2>🌐 四國聯合兵棋動態時間軸 (2026–2027 · T-90d ~ T+30d)</h2>
                     <div class="player-controls">
                         <button class="btn-ctrl" id="btn-tl-prev">◀ 上一階段</button>
                         <button class="btn-ctrl btn-play" id="btn-tl-play">▶ 自動播放</button>
                         <button class="btn-ctrl" id="btn-tl-next">下一階段 ▶</button>
                     </div>
                 </div>
-
-                <!-- 時間軸進度條與節點 -->
-                <div class="timeline-nodes-bar" id="tl-nodes-bar">
-                    <!-- JS 動態渲染時間軸按鈕節點 -->
-                </div>
-
-                <!-- 時間軸當前階段詳情區 -->
-                <div class="timeline-detail-box" id="tl-detail-container">
-                    <!-- JS 動態渲染時間軸詳情 -->
-                </div>
+                <div class="timeline-nodes-bar" id="tl-nodes-bar"></div>
+                <div class="timeline-detail-box" id="tl-detail-container"></div>
             </div>
         </div>
 
-        <!-- ==================== TAB 3: 專題研究與劇本圖書館 ==================== -->
+        <!-- ==================== TAB 4: 預警模型與專題研究圖書館 ==================== -->
         <div class="tab-pane single-pane-container" id="tab-library">
             <div class="panel-card full-width-card">
-                <div class="panel-header">
-                    <h2>🔬 專題研究與情境劇本圖書館 (Scenario & Research Library)</h2>
+                <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
+                    <h2>🔬 雙軸預警模型、俄烏前奏與專題劇本圖書館</h2>
                     <div class="library-filter-bar">
-                        <button class="filter-btn active" data-filter="all">全部 (10)</button>
+                        <button class="filter-btn active" data-filter="all">全部 (15)</button>
+                        <button class="filter-btn" data-filter="prelude">預警模型 (5)</button>
                         <button class="filter-btn" data-filter="scenario">情境劇本 (5)</button>
-                        <button class="filter-btn" data-filter="research">新興專題 (4)</button>
+                        <button class="filter-btn" data-filter="research">專題研究 (4)</button>
                         <button class="filter-btn" data-filter="joint">聯合兵棋 (1)</button>
-                        <input type="text" class="search-input" id="lib-search-input" placeholder="🔍 搜尋關鍵字 (如: 48小時, 衛星, 半導體)...">
+                        <input type="text" class="search-input" id="lib-search-input" placeholder="🔍 搜尋關鍵字 (如: 雙軸, C1-C32, 332艦, CSIS)...">
                     </div>
                 </div>
-
-                <!-- 圖書館卡片網格 -->
-                <div class="library-grid" id="library-cards-container">
-                    <!-- JS 動態渲染圖書館檔案卡片 -->
-                </div>
+                <div class="library-grid" id="library-cards-container"></div>
             </div>
         </div>
 
-        <!-- ==================== TAB 4: 戰略決策樹兵推模擬器 ==================== -->
+        <!-- ==================== TAB 5: 戰略決策樹兵推模擬器 ==================== -->
         <div class="tab-pane single-pane-container" id="tab-simulator">
             <div class="panel-card full-width-card">
-                <div class="panel-header">
-                    <h2>⚔️ 戰略決策樹兵推模擬器 (Interactive Wargame Simulator)</h2>
+                <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
+                    <h2>⚔️ 互動式戰略決策樹兵推模擬器 (2026–2027 五大想定)</h2>
                     <div class="scenario-selector-box">
                         <label>選擇推演想定：</label>
-                        <select id="sim-scenario-select" class="custom-select">
-                            <!-- JS 動態渲染想定選單 -->
-                        </select>
-                        <button class="btn-ctrl" id="btn-sim-restart">🔄 重新開始本想定</button>
+                        <select id="sim-scenario-select" class="custom-select"></select>
+                        <button class="btn-ctrl" id="btn-sim-restart">🔄 重新開始</button>
                     </div>
                 </div>
 
-                <!-- 模擬器四軸即時數據面板 -->
                 <div class="sim-meters-bar">
                     <div class="meter-box">
-                        <span class="meter-label">🛡️ 國家指揮與社會韌性</span>
-                        <div class="meter-value" id="meter-resilience">80%</div>
-                        <div class="progress-bar-bg"><div class="progress-fill blue" id="fill-resilience" style="width: 80%;"></div></div>
+                        <span class="meter-label">🛡️ 國家指揮與防衛韌性</span>
+                        <div class="meter-value" id="meter-resilience">82%</div>
+                        <div class="progress-bar-bg"><div class="progress-fill blue" id="fill-resilience" style="width: 82%;"></div></div>
                     </div>
                     <div class="meter-box">
-                        <span class="meter-label">🌐 印太同盟協同支援度</span>
-                        <div class="meter-value" id="meter-alliance">20%</div>
-                        <div class="progress-bar-bg"><div class="progress-fill green" id="fill-alliance" style="width: 20%;"></div></div>
+                        <span class="meter-label">🌐 美日印太同盟協同度</span>
+                        <div class="meter-value" id="meter-alliance">35%</div>
+                        <div class="progress-bar-bg"><div class="progress-fill green" id="fill-alliance" style="width: 35%;"></div></div>
                     </div>
                     <div class="meter-box">
                         <span class="meter-label">⚠️ 社會恐慌與假訊息指數</span>
-                        <div class="meter-value" id="meter-panic">25%</div>
-                        <div class="progress-bar-bg"><div class="progress-fill red" id="fill-panic" style="width: 25%;"></div></div>
+                        <div class="meter-value" id="meter-panic">20%</div>
+                        <div class="progress-bar-bg"><div class="progress-fill red" id="fill-panic" style="width: 20%;"></div></div>
                     </div>
                     <div class="meter-box">
-                        <span class="meter-label">💥 區域外溢衝突風險</span>
-                        <div class="meter-value" id="meter-spillover">15%</div>
-                        <div class="progress-bar-bg"><div class="progress-fill yellow" id="fill-spillover" style="width: 15%;"></div></div>
+                        <span class="meter-label">☢️ 外溢衝突與升級風險</span>
+                        <div class="meter-value" id="meter-spillover">25%</div>
+                        <div class="progress-bar-bg"><div class="progress-fill yellow" id="fill-spillover" style="width: 25%;"></div></div>
                     </div>
                 </div>
 
-                <!-- 戰術決策互動節點區 -->
-                <div class="sim-node-container" id="sim-node-box">
-                    <!-- JS 動態渲染決策節點與按鈕 -->
+                <div class="sim-layout-grid">
+                    <div class="sim-node-container" id="sim-node-box"></div>
+                    <div class="sim-history-card">
+                        <h4>📜 指揮決策歷程紀錄</h4>
+                        <div id="sim-history-list" class="sim-history-list">
+                            <p style="color:var(--text-muted); font-size:0.78rem;">尚未做出決策，請從左側選擇第一項戰略指令。</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -433,13 +487,10 @@
                 <h3 id="modal-doc-title">檔案閱讀中</h3>
                 <button class="modal-close-btn" id="btn-close-modal">✕</button>
             </div>
-            <div class="modal-body" id="modal-doc-content">
-                <!-- JS 動態渲染檔案摘要與全文預覽 -->
-            </div>
+            <div class="modal-body" id="modal-doc-content"></div>
         </div>
     </div>
 
-    <!-- 腳本引入 (本地優先 + 零延遲加載) -->
     <script src="libs/marked.min.js" defer></script>
     <script src="../shared/force-data-2026.js" defer></script>
     <script src="data.js" defer></script>

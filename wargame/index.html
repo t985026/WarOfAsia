@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WarOfAsia 六邊形臺海模擬戰 (Hex Wargame)</title>
+    <title>WarOfAsia 寫實經緯度兵棋推演｜多體系飛彈與第一島鏈作戰模擬</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
         <div class="wg-brand">
             <span class="wg-logo">⬡</span>
             <div>
-                <h1 id="theater-title">WarOfAsia 多戰區六邊形模擬戰</h1>
-                <p id="theater-subtitle">選擇戰區：臺海戰爭 (東部/南部戰區 & 火箭軍 61 基地)｜烏俄戰爭 (ZSU vs VSRF)</p>
+                <h1 id="theater-title">WarOfAsia 寫實多戰區作戰兵推</h1>
+                <p id="theater-subtitle">真實經緯度比例投影｜短／中／中遠／長程飛彈・高超音速・多層 IAMD 反導・紅灘兩棲規則</p>
             </div>
         </div>
 
@@ -21,8 +21,8 @@
             <label class="ctrl-group">
                 <span>戰區</span>
                 <select id="theater-select">
-                    <option value="taiwan">🇹🇼 臺海戰爭 (2026–2027)</option>
-                    <option value="ukraine">🇺🇦 烏俄戰爭 (2022–2026)</option>
+                    <option value="taiwan">🇹🇼 臺海與第一島鏈 (30km/格)</option>
+                    <option value="ukraine">🇺🇦 烏俄戰場 (38km/格)</option>
                 </select>
             </label>
             <label class="ctrl-group">
@@ -32,20 +32,17 @@
             <label class="ctrl-group">
                 <span>模式</span>
                 <select id="mode-select">
-                    <option value="human-blue">玩家藍方 vs AI紅方</option>
-                    <option value="human-red">玩家紅方 vs AI藍方</option>
-                    <option value="hotseat">雙人輪流 (Hotseat)</option>
-                    <option value="ai-vs-ai">AI 自動模擬戰</option>
+                    <option value="human-blue">玩家國軍(藍) vs AI紅方（美日AI協防）</option>
+                    <option value="human-red">玩家紅方 vs AI國軍＋美日AI</option>
+                    <option value="hotseat">雙人輪流（美日仍由AI自主增援）</option>
+                    <option value="ai-vs-ai">三方 AI 自動模擬戰</option>
                 </select>
             </label>
-            <label class="ctrl-group" style="cursor:pointer;" title="開啟後隱匿敵方未偵測單位與潛艦">
-                <input type="checkbox" id="fow-toggle">
-                <span>戰爭迷霧</span>
-            </label>
+            <button id="btn-missile-guide" class="btn btn-amber" title="檢視短/中/中遠/長程飛彈與多層防空體系規格表">🚀 飛彈體系圖鑑</button>
             <button id="btn-new-game" class="btn btn-secondary">🔄 重新開始</button>
-            <a href="../docs/realistic-wargame-design.md" class="btn btn-ghost" title="閱讀真實兵推數學與後勤規則">📘 規則書</a>
-            <a href="../dashboard/index.html" class="btn btn-ghost">📊 戰情儀表板</a>
-            <a href="../index.html" class="btn btn-ghost">🏠 總首頁</a>
+            <a href="../docs/realistic-wargame-design.md" class="btn btn-ghost" title="閱讀真實兵推規則書">📘 規則書</a>
+            <a href="../dashboard/index.html" class="btn btn-ghost">📊 儀表板</a>
+            <a href="../index.html" class="btn btn-ghost">🏠 首頁</a>
         </div>
     </header>
 
@@ -61,27 +58,49 @@
             <strong id="hud-active-faction">藍方行動</strong>
         </div>
         <div class="stat-pill">
-            <span>🔵 <span id="hud-blue-label">藍方補給 CP</span></span>
-            <strong id="hud-blue-cp">130</strong>
+            <span>🔵 <span id="hud-blue-label">藍方 CP</span></span>
+            <strong id="hud-blue-cp">165</strong>
         </div>
         <div class="stat-pill">
-            <span>🔴 <span id="hud-red-label">紅方補給 CP</span></span>
-            <strong id="hud-red-cp">155</strong>
+            <span>🔴 <span id="hud-red-label">紅方 CP</span></span>
+            <strong id="hud-red-cp">195</strong>
         </div>
         <div class="stat-pill">
-            <span>🚀 <span id="hud-ammo-label">LRASM 庫存</span></span>
-            <strong id="hud-ammo">6</strong>
+            <span>🚀 <span id="hud-ammo-label">戰略特種彈藥</span></span>
+            <strong id="hud-ammo">8</strong>
         </div>
         <div class="stat-pill">
             <span>⚓ 關鍵據點 (藍/紅)</span>
             <strong id="hud-points">0 / 0</strong>
         </div>
-        <div class="stat-pill" id="hud-sealift-pill" title="紅軍跨海兩棲補給狀態">
+        <div class="stat-pill" id="hud-allied-pill" title="美日聯軍由獨立 AI 自主增援與協防（共享防空與雷達視野）">
+            <span>🟢 美日聯防AI:</span>
+            <strong id="hud-allied-status" style="color:#2dd4bf">已參戰</strong>
+        </div>
+        <div class="stat-pill" id="hud-sealift-pill" title="跨海兩棲投送與防空攔截狀態">
             <span id="hud-sealift">🚢 兩棲投送: 正常</span>
         </div>
         <div class="spacer"></div>
         <button id="btn-toggle-auto" class="btn btn-secondary hidden">⏸ 暫停自動</button>
         <button id="btn-end-turn" class="btn btn-primary">結束回合 (Space) ⏭</button>
+    </div>
+
+    <!-- v3.0 Operational Realism Strip (Weather, EW/Cable, Japan ROE, Nuclear Escalation) -->
+    <div class="wg-ops-bar">
+        <div class="ops-pill" id="hud-weather-pill" title="海象影響兩棲登陸與空中精準度，每 2 回合依預報演變">
+            <strong id="hud-weather">🌊 季風大浪 (預報:☀️晴朗)</strong>
+        </div>
+        <div class="ops-pill" title="海底電纜與通訊韌性：低於 50% 將降減偵察視野、長程精準度與 CP 收入">
+            <strong id="hud-cable">🔌 海纜 85%</strong>
+        </div>
+        <div class="ops-pill" id="hud-japan-roe-pill" title="日本交戰規則階梯：若紅軍打擊日本領土將立即觸發安保第5條！">
+            <strong id="hud-japan-roe">🇯🇵 有限介入</strong>
+        </div>
+        <div class="ops-pill" title="打擊核常兼備火箭軍 61 基地或深內陸戰略目標會推升核誤判危機！">
+            <strong id="hud-nuclear">☢️ 核危機 0%</strong>
+        </div>
+        <div class="spacer"></div>
+        <button id="btn-ew-action" class="btn btn-amber btn-xs" title="藍方：啟動低軌衛星備援修復通訊並干擾紅軍反艦彈道 ISR｜紅方：發動網電壓制與海纜切斷">🛰️ 星鏈備援/反電戰 (25CP)</button>
     </div>
 
     <!-- Main Layout -->
@@ -90,23 +109,46 @@
         <section class="map-stage" id="map-stage">
             <canvas id="hex-canvas"></canvas>
 
-            <!-- Floating Map Controls -->
+            <!-- Floating Map Overlay Toggles -->
+            <div class="map-overlay-bar">
+                <button id="toggle-iamd" class="ov-btn" title="顯示雙方防空與反彈道飛彈攔截圈">📡 防空反導圈</button>
+                <button id="toggle-ranges" class="ov-btn" title="顯示所有己方飛彈射程覆蓋圈">🚀 飛彈射程疊圖</button>
+                <button id="toggle-beaches" class="ov-btn active" title="標記可搶灘之紅色海灘">⚓ 紅灘標示</button>
+                <button id="toggle-mines" class="ov-btn active" title="顯示智慧沉底水雷區">💣 水雷區</button>
+                <button id="toggle-control" class="ov-btn active" title="顯示雙方領土控制區邊界">🗺 控制區</button>
+                <button id="toggle-fow" class="ov-btn" title="開啟後僅顯示雷達與部隊 ISR 偵察範圍內之敵軍">🌫 戰爭迷霧</button>
+            </div>
+
+            <!-- Floating Map Zoom Controls -->
             <div class="map-tools">
                 <button id="btn-zoom-in" title="放大">＋</button>
                 <button id="btn-zoom-out" title="縮小">－</button>
-                <button id="btn-center-map" title="置中地圖">⌖</button>
+                <button id="btn-center-map" title="置中戰區">⌖</button>
+                <button id="btn-focus-taiwan" title="聚焦核心前線">🎯</button>
+            </div>
+
+            <!-- Dynamic Scale Bar & Geo Coordinates HUD -->
+            <div class="geo-hud">
+                <div class="scale-box">
+                    <div class="scale-bar" id="scale-bar-line"></div>
+                    <span id="scale-bar-label">150 km</span>
+                </div>
+                <div class="geo-readout" id="geo-readout">
+                    移動滑鼠檢視真實經緯度、地形與可佔領／登陸屬性
+                </div>
             </div>
 
             <!-- Legend -->
             <div class="map-legend">
-                <span><i class="lg-dot" style="background:#16324f"></i>深海</span>
-                <span><i class="lg-dot" style="background:#1f4e70"></i>近海</span>
-                <span><i class="lg-dot" style="background:#b89f6d"></i>海灘</span>
-                <span><i class="lg-dot" style="background:#3e6b48"></i>平原</span>
-                <span><i class="lg-dot" style="background:#2d4a36"></i>林地</span>
-                <span><i class="lg-dot" style="background:#5c5852"></i>山地</span>
-                <span><i class="lg-dot" style="background:#5a6577"></i>都會</span>
-                <span><i class="lg-dot" style="background:#4b3f39"></i>大陸</span>
+                <span><i class="lg-dot" style="background:#0d2238"></i>深海</span>
+                <span><i class="lg-dot" style="background:#173b59"></i>淺海/海峽</span>
+                <span><i class="lg-dot" style="background:#b89b62; border-color:#f59e0b"></i>紅灘(可搶灘)</span>
+                <span><i class="lg-dot" style="background:#5b5652"></i>懸崖(禁搶灘)</span>
+                <span><i class="lg-dot" style="background:#345e40"></i>平原</span>
+                <span><i class="lg-dot" style="background:#254330"></i>丘陵林地</span>
+                <span><i class="lg-dot" style="background:#3f3b38; border-color:#cbd5e1"></i>中央山脈絕壁</span>
+                <span><i class="lg-dot" style="background:#515e73"></i>都會</span>
+                <span><i class="lg-dot" style="background:#483b36"></i>內陸縱深</span>
             </div>
 
             <!-- Combat Preview Floating Tooltip -->
@@ -116,7 +158,7 @@
             <div id="victory-overlay" class="victory-overlay hidden">
                 <div class="victory-card">
                     <div id="victory-badge" class="victory-badge">推演結束</div>
-                    <h2 id="victory-title">藍方成功捍衛臺灣自主</h2>
+                    <h2 id="victory-title">藍方成功捍衛戰區自主</h2>
                     <p id="victory-desc"></p>
                     <div id="victory-stats" class="victory-stats"></div>
                     <div class="victory-actions">
@@ -129,26 +171,29 @@
 
         <!-- Right Sidebar Inspector -->
         <aside class="wg-sidebar">
-            <!-- Selected Tile / Unit / Facility -->
-            <div class="side-panel">
-                <div class="panel-title">📍 選取格資訊</div>
+            <!-- Selected Tile / Unit / Weapons -->
+            <div class="side-panel inspector-panel">
+                <div class="panel-title">
+                    <span>📍 地理、單位與飛彈武裝切換</span>
+                    <span id="inspector-coord" class="coord-chip"></span>
+                </div>
                 <div id="inspector-content" class="inspector-body">
-                    <p class="muted">點擊地圖上的六邊形格以檢視地形、設施與部隊。<br>拖曳可平移地圖，滾輪可縮放。</p>
+                    <p class="muted">點擊地圖六邊形檢視真實經緯度、地形規則（紅灘／懸崖／絕壁）、設施完整度與部隊多武器掛載。<br>選取飛彈單位後可切換彈種並檢視真實公里射程圈。</p>
                 </div>
             </div>
 
             <!-- Action / Build Panel -->
-            <div class="side-panel">
+            <div class="side-panel build-panel">
                 <div class="panel-title">🏗️ 設施建造與兵力增援</div>
                 <div id="build-content" class="build-body">
-                    <p class="muted">選取己方空地、港口、機場或指揮所即可部署部隊或修建防禦設施（例如強化機堡 HAS）。</p>
+                    <p class="muted">選取己方控制且可建置之陸地／軍港／機場／飛彈基地即可部署部隊或修建防禦工事。</p>
                 </div>
             </div>
 
             <!-- Battle Log -->
             <div class="side-panel log-panel">
                 <div class="panel-title">
-                    <span>📜 戰況紀錄</span>
+                    <span>📜 即時戰報與反導紀錄</span>
                     <button id="btn-clear-log" class="mini-btn">清空</button>
                 </div>
                 <div id="battle-log" class="battle-log"></div>
@@ -156,6 +201,23 @@
         </aside>
     </main>
 
+    <!-- Missile & Weapon Systems Encyclopedia Modal -->
+    <div id="missile-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h2>🚀 多層次飛彈彈道與防空反導 (IAMD) 體系規格表</h2>
+                    <p>所有射程以真實公里數投影換算，區分最小射程盲區、彈道特性、ISR 殺傷鏈與反導攔截層級</p>
+                </div>
+                <button id="btn-close-modal" class="btn btn-secondary">✕ 關閉</button>
+            </div>
+            <div id="missile-modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="geo.js"></script>
+    <script src="weapons.js"></script>
+    <script src="realism.js"></script>
     <script src="data.js"></script>
     <script src="game.js"></script>
 </body>
