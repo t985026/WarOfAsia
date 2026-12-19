@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarOfAsia 六邊形臺海模擬戰 (Hex Wargame)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Command Bar -->
+    <header class="wg-header">
+        <div class="wg-brand">
+            <span class="wg-logo">⬡</span>
+            <div>
+                <h1 id="theater-title">WarOfAsia 多戰區六邊形模擬戰</h1>
+                <p id="theater-subtitle">選擇戰區：臺海戰爭 (東部/南部戰區 & 火箭軍 61 基地)｜烏俄戰爭 (ZSU vs VSRF)</p>
+            </div>
+        </div>
+
+        <div class="wg-controls">
+            <label class="ctrl-group">
+                <span>戰區</span>
+                <select id="theater-select">
+                    <option value="taiwan">🇹🇼 臺海戰爭 (2026–2027)</option>
+                    <option value="ukraine">🇺🇦 烏俄戰爭 (2022–2026)</option>
+                </select>
+            </label>
+            <label class="ctrl-group">
+                <span>情境</span>
+                <select id="scenario-select"></select>
+            </label>
+            <label class="ctrl-group">
+                <span>模式</span>
+                <select id="mode-select">
+                    <option value="human-blue">玩家藍方 vs AI紅方</option>
+                    <option value="human-red">玩家紅方 vs AI藍方</option>
+                    <option value="hotseat">雙人輪流 (Hotseat)</option>
+                    <option value="ai-vs-ai">AI 自動模擬戰</option>
+                </select>
+            </label>
+            <label class="ctrl-group" style="cursor:pointer;" title="開啟後隱匿敵方未偵測單位與潛艦">
+                <input type="checkbox" id="fow-toggle">
+                <span>戰爭迷霧</span>
+            </label>
+            <button id="btn-new-game" class="btn btn-secondary">🔄 重新開始</button>
+            <a href="../docs/realistic-wargame-design.md" class="btn btn-ghost" title="閱讀真實兵推數學與後勤規則">📘 規則書</a>
+            <a href="../dashboard/index.html" class="btn btn-ghost">📊 戰情儀表板</a>
+            <a href="../index.html" class="btn btn-ghost">🏠 總首頁</a>
+        </div>
+    </header>
+
+    <!-- Status Strip -->
+    <div class="wg-status-bar">
+        <div class="stat-pill turn-pill">
+            <span>回合</span>
+            <strong id="hud-turn">1</strong>
+            <span class="sub" id="hud-day">(D+0)</span>
+        </div>
+        <div class="stat-pill faction-pill blue" id="hud-active-pill">
+            <span class="dot"></span>
+            <strong id="hud-active-faction">藍方行動</strong>
+        </div>
+        <div class="stat-pill">
+            <span>🔵 <span id="hud-blue-label">藍方補給 CP</span></span>
+            <strong id="hud-blue-cp">130</strong>
+        </div>
+        <div class="stat-pill">
+            <span>🔴 <span id="hud-red-label">紅方補給 CP</span></span>
+            <strong id="hud-red-cp">155</strong>
+        </div>
+        <div class="stat-pill">
+            <span>🚀 <span id="hud-ammo-label">LRASM 庫存</span></span>
+            <strong id="hud-ammo">6</strong>
+        </div>
+        <div class="stat-pill">
+            <span>⚓ 關鍵據點 (藍/紅)</span>
+            <strong id="hud-points">0 / 0</strong>
+        </div>
+        <div class="stat-pill" id="hud-sealift-pill" title="紅軍跨海兩棲補給狀態">
+            <span id="hud-sealift">🚢 兩棲投送: 正常</span>
+        </div>
+        <div class="spacer"></div>
+        <button id="btn-toggle-auto" class="btn btn-secondary hidden">⏸ 暫停自動</button>
+        <button id="btn-end-turn" class="btn btn-primary">結束回合 (Space) ⏭</button>
+    </div>
+
+    <!-- Main Layout -->
+    <main class="wg-main">
+        <!-- Map Canvas Area -->
+        <section class="map-stage" id="map-stage">
+            <canvas id="hex-canvas"></canvas>
+
+            <!-- Floating Map Controls -->
+            <div class="map-tools">
+                <button id="btn-zoom-in" title="放大">＋</button>
+                <button id="btn-zoom-out" title="縮小">－</button>
+                <button id="btn-center-map" title="置中地圖">⌖</button>
+            </div>
+
+            <!-- Legend -->
+            <div class="map-legend">
+                <span><i class="lg-dot" style="background:#16324f"></i>深海</span>
+                <span><i class="lg-dot" style="background:#1f4e70"></i>近海</span>
+                <span><i class="lg-dot" style="background:#b89f6d"></i>海灘</span>
+                <span><i class="lg-dot" style="background:#3e6b48"></i>平原</span>
+                <span><i class="lg-dot" style="background:#2d4a36"></i>林地</span>
+                <span><i class="lg-dot" style="background:#5c5852"></i>山地</span>
+                <span><i class="lg-dot" style="background:#5a6577"></i>都會</span>
+                <span><i class="lg-dot" style="background:#4b3f39"></i>大陸</span>
+            </div>
+
+            <!-- Combat Preview Floating Tooltip -->
+            <div id="combat-preview" class="combat-preview hidden"></div>
+
+            <!-- Victory Banner Overlay -->
+            <div id="victory-overlay" class="victory-overlay hidden">
+                <div class="victory-card">
+                    <div id="victory-badge" class="victory-badge">推演結束</div>
+                    <h2 id="victory-title">藍方成功捍衛臺灣自主</h2>
+                    <p id="victory-desc"></p>
+                    <div id="victory-stats" class="victory-stats"></div>
+                    <div class="victory-actions">
+                        <button id="btn-victory-restart" class="btn btn-primary">再戰一場</button>
+                        <button id="btn-victory-close" class="btn btn-secondary">檢視終局地圖</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar Inspector -->
+        <aside class="wg-sidebar">
+            <!-- Selected Tile / Unit / Facility -->
+            <div class="side-panel">
+                <div class="panel-title">📍 選取格資訊</div>
+                <div id="inspector-content" class="inspector-body">
+                    <p class="muted">點擊地圖上的六邊形格以檢視地形、設施與部隊。<br>拖曳可平移地圖，滾輪可縮放。</p>
+                </div>
+            </div>
+
+            <!-- Action / Build Panel -->
+            <div class="side-panel">
+                <div class="panel-title">🏗️ 設施建造與兵力增援</div>
+                <div id="build-content" class="build-body">
+                    <p class="muted">選取己方空地、港口、機場或指揮所即可部署部隊或修建防禦設施（例如強化機堡 HAS）。</p>
+                </div>
+            </div>
+
+            <!-- Battle Log -->
+            <div class="side-panel log-panel">
+                <div class="panel-title">
+                    <span>📜 戰況紀錄</span>
+                    <button id="btn-clear-log" class="mini-btn">清空</button>
+                </div>
+                <div id="battle-log" class="battle-log"></div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

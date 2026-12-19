@@ -621,6 +621,26 @@ window.WAR_DATA = {
             filePath: '專題研究/太空與衛星安全_反衛星與通信切斷.md',
             relatedModules: ['臺灣', '日本', '韓國', '中國'],
             keywords: ['ASAT', 'GPS spoofing', 'Starlink', 'Kessler syndrome']
+        },
+        {
+            id: 'research-csis',
+            name: 'CSIS 臺海兩棲兵推分析',
+            nameEn: 'CSIS First Battle of the Next War (2023)',
+            status: 'completed',
+            priority: 'P1',
+            filePath: '專題研究/CSIS兵推分析_下一場戰爭的第一戰_2026臺海登陸推演.md',
+            relatedModules: ['臺灣', '日本', '中國'],
+            keywords: ['CSIS', 'LRASM', 'amphibious invasion', 'Ragnarok', 'HAS']
+        },
+        {
+            id: 'research-2026-update',
+            name: '2026 亞太與全球軍力情勢總更新',
+            nameEn: '2026 Annual Force & Geopolitical Update',
+            status: 'completed',
+            priority: 'P0',
+            filePath: '專題研究/2026年度亞太與全球軍力情勢總更新報告.md',
+            relatedModules: ['中國', '臺灣', '日本', '韓國'],
+            keywords: ['CMPR', '332 ships', 'NT$780B', 'JJOC', 'KF-21', 'Kursk', 'FPV']
         }
     ],
 
@@ -878,6 +898,40 @@ window.WAR_DATA = {
                 'GPS/GNSS 失能對精確導引武器與民航的連鎖影響',
                 '藍方小衛星快速補充與地基 eLoran 備援導航',
                 'Kessler Syndrome 太空碎片武器化風險與核門檻紅線'
+            ]
+        },
+        {
+            id: 'doc-csis',
+            title: 'CSIS 兵推分析：下一場戰爭的第一戰 (2026 臺海登陸推演)',
+            titleEn: 'The First Battle of the Next War (CSIS 2023)',
+            category: 'research',
+            categoryName: '專題研究',
+            filePath: '專題研究/CSIS兵推分析_下一場戰爭的第一戰_2026臺海登陸推演.md',
+            wordCount: '4,200 字',
+            summary: '整理 CSIS 24 場公開兵推結果、基準／悲觀／樂觀／獨自防衛／Ragnarok 情境戰損對比、四大成功條件與避免皮洛士式勝利之建議。',
+            tags: ['CSIS兵推', '兩棲登陸', 'LRASM', '駐日基地', '量化數據'],
+            highlights: [
+                '基準情境中軍平均損失 138 艘主力艦（含 86 艘兩棲艦／滾裝船），美日合計損失 382 架戰機與 43 艘艦艇',
+                '約 90% 的美日臺戰機損失發生在地面（機場缺乏強化機堡 HAS）',
+                '美軍基準情境第一週即耗盡全球約 450 枚 LRASM 遠程反艦飛彈',
+                '指出「無烏克蘭模式」、駐日基地與港口/機場控制權為勝負核心'
+            ]
+        },
+        {
+            id: 'doc-2026-update',
+            title: '2026 年度亞太與全球軍力情勢總更新報告',
+            titleEn: '2026 Annual Force & Situation Update (2026-12-19)',
+            category: 'research',
+            categoryName: '專題研究',
+            filePath: '專題研究/2026年度亞太與全球軍力情勢總更新報告.md',
+            wordCount: '3,800 字',
+            summary: '彙整 2025–2026 DoD CMPR / CRS、臺灣特別預算、日本 JJOC、韓國 KF-21、北韓派兵庫斯克、烏俄戰線耗損、南海、半導體稀土與中國 LEO 星座最新實況數據。',
+            tags: ['2026更新', 'DoD CMPR', '軍力對比', 'JJOC', 'KF-21', '烏俄戰況'],
+            highlights: [
+                'PLA FY26 官方預算 $281B、海軍 332 艦、核彈頭低 600+ (2030 預估 1,000+)、彈道飛彈約 2,750 枚',
+                '臺灣 NT$7,800 億特別預算、66 架 F-16V 全配 Viper Shield、海鯤號 SS-711 海試與海纜修法',
+                '日本 GDP 2% (~¥9 兆) 與 JJOC 啟用；韓國 KF-21 量產下線 (2026/03) 與研發結算 (2026/12)',
+                '烏俄 2026 Q4：俄方累計傷亡逾 169 萬、戰車 12,500+；北韓派兵庫斯克 1.1–1.5 萬+'
             ]
         },
         {
