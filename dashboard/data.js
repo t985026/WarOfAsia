@@ -6,7 +6,7 @@
  *  2) 五階門檻評估（Capability → Mobilization → Forward Deployment → Tactical Posture → Immediate Execution）
  *  3) 2026 Q4 亞太與全球軍力情勢（銜接 shared/force-data-2026.js）
  *  4) 四國聯合兵棋時間軸 (T-90 ~ T+30，更新至 2026 JJOC / Viper Shield / 海鯤號 / 庫斯克聯動)
- *  5) 15 份專題研究、情境劇本與俄烏前奏×臺海雙軸預警模型圖書館
+ *  5) 26 份專題研究、情境劇本與俄烏前奏×臺海雙軸預警模型圖書館
  *  6) 5 大互動式戰略決策樹模擬想定（新增 2026–2027 飽和飛彈第一擊與日本有限介入 ROE）
  */
 
@@ -489,10 +489,264 @@ window.WAR_DATA = {
         }
     ],
 
-    // 專題研究、劇本與俄烏前奏×臺海雙軸預警模型圖書館 (15 份精選核心報告)
+    // 專題研究、劇本與俄烏前奏×臺海雙軸預警模型圖書館 (26 份精選核心報告)
     researchLibrary: [
         {
+            "id": "risk-global",
+            "title": "全球事件關聯與風險重評",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01全球事件關聯與風險重評.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "跨區連鎖中斷"
+            ],
+            "summary": "加勒比海已發生直接衝突，跨區影響目前以外交與政策表態最明確。未找到足以調高臺海雙軸燈號的新增證據。",
+            "highlights": [
+                "美軍空襲哈瓦那後，古巴要求安理會開會，中俄支持。北韓公開引用事件為擴核辯護。這三筆紀錄源於同一事件，評估時只計一次衝擊。",
+                "朝俄新年表態與美古空襲相距數日，但既有雙邊合作已能解釋表態。缺乏共同決策或調度紀錄，不能判定為協同行動。"
+            ],
+            "risk": "跨區連鎖中斷",
+            "level": "中",
+            "confidence": "中"
+        },
+        {
+            "id": "risk-resources",
+            "title": "美國多區域政策與資源分配",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01美國多區域政策與資源分配.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "跨區資源排擠"
+            ],
+            "summary": "美國同時處理加勒比海、歐洲與印太事務。公開資料能確認並行承諾，尚難量化交付排擠。",
+            "highlights": [
+                "美軍對古巴採取軍事行動，美國同時完成豪豬法案立法。俄烏僅議定分段停火。三者分別涉及行動、審查程序和外交安排，不能用事件件數代替資源使用量。",
+                "就臺灣而言，縮短審查期可能減少行政等待，但生產、運輸與驗收各有期程。日韓本國預算與採購進度也會影響區域供應，交貨延遲須先排除個別合約問題。"
+            ],
+            "risk": "跨區資源排擠",
+            "level": "中",
+            "confidence": "低"
+        },
+        {
+            "id": "risk-partners",
+            "title": "中國、俄羅斯、北韓、伊朗與古巴合作辨析",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01中國、俄羅斯、北韓、伊朗與古巴合作辨析.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "政治對立擴大"
+            ],
+            "summary": "中俄在安理會協調、朝俄重申支持、中古有民生援助。這些證據支持逐對分析，無法證明五國聯合行動。",
+            "highlights": [
+                "中俄支持古巴要求召開會議，屬外交協調。中國對古巴的糧食和電力援助早於空襲。北韓對俄方的承諾與對美方的核政策說法是兩項不同聲明。",
+                "伊朗在古巴議題的安理會會議發言，不代表共同決策。缺乏五方協議及共同執行紀錄。韓國對古巴事件則主張和平處理，與北韓反應有別。"
+            ],
+            "risk": "政治對立擴大",
+            "level": "中",
+            "confidence": "中"
+        },
+        {
+            "id": "risk-seas",
+            "title": "東海、臺海與南海的區域安全",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01東海、臺海與南海的區域安全.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "海上誤判與摩擦"
+            ],
+            "summary": "三處海域均有活動通報。各方統計範圍與期間不同，無法由數量推出聯合封鎖。",
+            "highlights": [
+                "日本在 12 月 28 日通報中國軍艦與海警船航行。菲方在 12 月 22 至 28 日記錄 13 艘。臺灣三個連續觀測日共艦分別為 5、7、5 艘，沒有單向增加。",
+                "日本使用航行事件、菲方採週報、臺灣採每日通報。重複計算同一艦艇會誇大變化。臺灣關注航線是否受限，日本關注東海通行，韓國則須另查實際到港與轉運延誤。"
+            ],
+            "risk": "海上誤判與摩擦",
+            "level": "中",
+            "confidence": "中"
+        },
+        {
+            "id": "risk-americas",
+            "title": "拉丁美洲與加勒比海危機",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01拉丁美洲與加勒比海危機.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "美古外交與民生中斷"
+            ],
+            "summary": "美古斷交及既有能源短缺已直接影響當地。外交接觸可能緩和局勢，目前無從認定正式復交。",
+            "highlights": [
+                "委內瑞拉事件是區域背景。中國在年初核准援助，5 月交付大米，8 月交付太陽能設備首批物資。11 月美方制裁涉及中國企業，12 月才發生空襲。",
+                "時間順序排除將上述民援解讀為空襲後軍援。網傳軍機影片早已流傳，不能單靠影像確認軍援。評估民生須比較空襲前後供電、糧食配送與醫藥可得性。"
+            ],
+            "risk": "美古外交與民生中斷",
+            "level": "高",
+            "confidence": "高"
+        },
+        {
+            "id": "risk-energy",
+            "title": "中東能源與全球海運安全",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01中東能源與全球海運安全.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "東亞能源到貨延誤"
+            ],
+            "summary": "海灣航運受阻會影響亞洲進口，但替代路線可緩衝。尚無足夠資料確認臺日韓同步短缺。",
+            "highlights": [
+                "美國能源資訊署估計，2025 年上半年通過荷莫茲海峽的原油與凝析油有 89% 運往亞洲。這是航線貨流去向，不能解讀為亞洲進口有 89% 經過該海峽。",
+                "聯合國簡報指出出口量已有恢復，但仍有船員受困。黎巴嫩維和任務結束是另一項區域變化，不能直接當成海峽關閉訊號。臺日韓應分別比較進口來源、到港實績與替代運輸成本。"
+            ],
+            "risk": "東亞能源到貨延誤",
+            "level": "中",
+            "confidence": "中"
+        },
+        {
+            "id": "risk-trade",
+            "title": "半導體、稀土與金融制裁的連鎖影響",
+            "titleEn": "Regional risk review · 2027-01-01",
+            "category": "research",
+            "categoryName": "跨區風險",
+            "filePath": "專題研究/2027-01-01半導體、稀土與金融制裁的連鎖影響.md",
+            "wordCount": "風險評估",
+            "tags": [
+                "2027",
+                "跨區風險",
+                "科技供應與付款受阻"
+            ],
+            "summary": "美中政策限制涉及不同產品及交易對象。現有資料支持提高合規查核優先度，無法推定全面斷供。",
+            "highlights": [
+                "美方限制中國相關車輛、推進先進晶片出口管制，另就古巴相關交易列名企業。核對時要分開記錄適用產品、交易對象、法規生效日及許可決定。",
+                "臺灣晶圓代工、日本設備及韓國記憶體可能受同一訂單變更影響。避免把同一筆訂單損失計三次。稀土磁材可能因原料、認證或付款延誤，未有證據證實本期因晶片法案而新增禁運。"
+            ],
+            "risk": "科技供應與付款受阻",
+            "level": "中",
+            "confidence": "中"
+        },
+        {
+            "id": "doc-20270101",
+            "title": "2027-01-01 各國情勢與關係",
+            "titleEn": "Regional relations | January 2027",
+            "category": "research",
+            "categoryName": "各國關係",
+            "filePath": "專題研究/2027-01-01各國情勢與關係.md",
+            "wordCount": "21 個主題",
+            "summary": "臺美豪豬法案完成立法，菲方公布南海觀測，朝俄重申合作。涵蓋美古空襲、中國援古與安理會反應，並補齊臺海連續三日通報。",
+            "tags": [
+                "2027",
+                "臺灣與中國",
+                "美國與中國",
+                "日本與中國",
+                "韓國與美國",
+                "美國與古巴",
+                "中國與古巴",
+                "北韓與美國",
+                "俄羅斯與烏克蘭",
+                "臺灣與美國",
+                "菲律賓與中國",
+                "澳日菲美合作",
+                "北韓與俄羅斯",
+                "美國與委內瑞拉",
+                "美中與古巴制裁",
+                "古巴與安理會",
+                "韓國與古巴",
+                "黎巴嫩與聯合國",
+                "中東航運與能源",
+                "美國與日本",
+                "臺馬海纜",
+                "自律武器與聯合國"
+            ],
+            "highlights": [
+                "臺海三日共艦通報依序為 5、7、5 艘",
+                "美古危機延伸至安理會，區分民生援助與軍援傳言",
+                "追蹤先進晶片出口管制、海纜修復與聯合國決議"
+            ]
+        },
+        {
+            "id": "doc-us-cuba",
+            "title": "美國與古巴危機｜中國援古、哈瓦那空襲與斷交",
+            "titleEn": "United States and Cuba | January 2027",
+            "category": "research",
+            "categoryName": "專題研究",
+            "filePath": "專題研究/2027-01-01美國與古巴危機.md",
+            "wordCount": "事件時間線",
+            "summary": "美軍於 12 月 28 日空襲哈瓦那海軍造船廠。古巴宣布與美國斷交，12 月 31 日仍表示有對話可能。中國於 2026 年 1 月核准援古 8,000 萬美元緊急資金及 6 萬噸大米。",
+            "tags": [
+                "美國",
+                "古巴",
+                "哈瓦那",
+                "墨西哥",
+                "北韓",
+                "2027-01-01"
+            ],
+            "highlights": [
+                "中國援助古巴的糧食與太陽能設備交付早於空襲。",
+                "美方稱廠內無人機可能構成威脅，美聯社指出川普未提出佐證。",
+                "古巴要求美國外交人員離境，尚無正式復談的確認。",
+                "墨西哥反對動武，呼籲立即停止軍事行動。"
+            ]
+        },
+        {
+            "id": "doc-space",
+            "title": "太空與衛星安全｜反衛星與通信切斷",
+            "titleEn": "Satellite Communications",
+            "category": "research",
+            "categoryName": "專題研究",
+            "filePath": "專題研究/太空與衛星安全_反衛星與通信切斷.md",
+            "wordCount": "8081 字元",
+            "summary": "評估臺灣通信備援時，僅納入已有服務授權、可用終端及切換測試紀錄的容量。歐洲計畫進度供比較，無法據此推定臺灣已取得服務。",
+            "tags": [
+                "太空",
+                "衛星服務的可用性",
+                "2027-01-01"
+            ],
+            "highlights": [
+                "歐洲太空總署說明其在 IRIS² 計畫中負責監督星系開發、資格驗證與在軌驗證。"
+            ]
+        },
+        {
+            "id": "doc-semi",
+            "title": "半導體供應鏈安全｜製程中斷的全球影響",
+            "titleEn": "Semiconductor Supply Chains",
+            "category": "research",
+            "categoryName": "專題研究",
+            "filePath": "專題研究/半導體供應鏈安全_製程中斷全球影響.md",
+            "wordCount": "8061 字元",
+            "summary": "營收受產品組合與價格影響。估算中斷損失時，應分列在製品報廢、延後出貨與替代產能認證，不能將單月營收除以天數視為每日永久損失。",
+            "tags": [
+                "半導體",
+                "營收與供應中斷風險",
+                "2027-01-01"
+            ],
+            "highlights": [
+                "台積電 2026 年 11 月合併營收為新臺幣 5,619.07 億元，年增 63.5%。截至元旦，月報表尚未列出 12 月數字。"
+            ]
+        },
+        {
             id: 'doc-2026-update',
+            updateNote: '年度數據的適用範圍',
             title: '2026 年度亞太與全球軍力情勢總更新報告',
             titleEn: '2026 Annual Force & Geopolitical Update (2026-12)',
             category: 'research', categoryName: '2026 情勢更新',
@@ -509,6 +763,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-tw-72h-dash',
+            updateNote: '連續三日海空通報',
             title: '【雙軸預警總表】臺海 72 小時 Immediate Warning Dashboard (Report C)',
             titleEn: 'Taiwan Strait 72h Dual-Axis Immediate Warning Dashboard',
             category: 'prelude', categoryName: '預警模型',
@@ -524,6 +779,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-tw-c1-c32',
+            updateNote: '跨戰區指標如何編碼',
             title: '臺海現況 × 俄烏戰前預警模型映射分析 (C1–C32)',
             titleEn: 'Taiwan Strait C1–C32 Mapping against Russia-Ukraine Prelude',
             category: 'prelude', categoryName: '預警模型',
@@ -538,6 +794,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-axis-a',
+            updateNote: '海上活動與商船通行',
             title: 'Axis A：臺海海上隔離／檢疫／局部封鎖預警模型',
             titleEn: 'Taiwan Strait Maritime Quarantine & Blockade Warning Model',
             category: 'prelude', categoryName: '預警模型',
@@ -552,6 +809,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-axis-b',
+            updateNote: '登陸預警的證據限制',
             title: 'Axis B：臺海全面兩棲登陸預警模型',
             titleEn: 'Taiwan Strait Amphibious Invasion Warning Model',
             category: 'prelude', categoryName: '預警模型',
@@ -566,6 +824,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-ru-f1-f72',
+            updateNote: '戰前矩陣的時間邊界',
             title: '俄烏戰前總合預警矩陣 (F1–F72 跨八年實證)',
             titleEn: 'Russia-Ukraine Prelude Consolidated Warning Matrix (F1–F72)',
             category: 'prelude', categoryName: '預警模型',
@@ -580,6 +839,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-csis',
+            updateNote: '登陸與封鎖研究的差別',
             title: 'CSIS 兵推分析：下一場戰爭的第一戰 (2026 臺海登陸推演)',
             titleEn: 'The First Battle of the Next War (CSIS 2023)',
             category: 'research', categoryName: '專題研究',
@@ -595,6 +855,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-prewar',
+            updateNote: '通信異常的歸因',
             title: '【前導戰爭】正式開戰前破壞干擾威脅與藍方預警兵推 (完整總版)',
             titleEn: 'Taiwan Pre-War Sabotage & Gray-Zone Operations',
             category: 'scenario', categoryName: '情境劇本',
@@ -609,6 +870,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-48hr',
+            updateNote: '48 小時內如何驗證封鎖假設',
             title: '情境劇本：臺海危機 48 小時全面封鎖極端想定',
             titleEn: 'Taiwan Strait 48-Hour Rapid Blockade Scenario',
             category: 'scenario', categoryName: '情境劇本',
@@ -623,6 +885,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-2028',
+            updateNote: '跨年度能力假設',
             title: '情境劇本：2028–2029 後續情境演變',
             titleEn: '2028–2029 Extended Scenario Evolution',
             category: 'scenario', categoryName: '情境劇本',
@@ -637,6 +900,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-scs',
+            updateNote: '南海外交協調與危機反應',
             title: '情境劇本：南海島礁衝突與印太聯動',
             titleEn: 'South China Sea Conflict & Indo-Pacific Spillover',
             category: 'scenario', categoryName: '情境劇本',
@@ -651,6 +915,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-econ',
+            updateNote: '原料交付和付款限制分開測試',
             title: '情境劇本：稀土半導體封鎖與金融戰',
             titleEn: 'Rare Earth & Semiconductor Blockade',
             category: 'scenario', categoryName: '情境劇本',
@@ -665,6 +930,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-ai',
+            updateNote: '人員能否覆核系統決定',
             title: '專題研究：AI 與自律武器戰爭（無人機／USV 攻防）',
             titleEn: 'AI & Autonomous Weapons Warfare',
             category: 'research', categoryName: '專題研究',
@@ -679,6 +945,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-cable',
+            updateNote: '海纜維修與服務復原',
             title: '專題研究：海底電纜與通信安全（法制與星鏈備援）',
             titleEn: 'Submarine Cable & Communication Security',
             category: 'research', categoryName: '專題研究',
@@ -693,6 +960,7 @@ window.WAR_DATA = {
         },
         {
             id: 'doc-semi-space-joint',
+            updateNote: '聯合推演的共同起點',
             title: '四國聯合兵棋統合報告（臺日韓美 T-90 ~ T+30）',
             titleEn: 'Four-Nation Joint Wargame Integration Report',
             category: 'joint', categoryName: '聯合兵棋',

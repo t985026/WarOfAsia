@@ -1,6 +1,6 @@
 /**
  * WarOfAsia 全站共用資料層 (Single Source of Truth)
- * 最後更新：2026-12-19（整合 DoD CMPR / CRS / MND / JJOC / DAPA / 烏軍總參謀部 2025–2026 公開數據）
+ * 軍力資料整理：2026-12-19（整合 DoD CMPR / CRS / MND / JJOC / DAPA / 烏軍總參謀部 2025–2026 公開數據）
  */
 window.WAR_2026_INTEL = {
     updatedAt: '2026-12-20',
@@ -19,6 +19,163 @@ window.WAR_2026_INTEL = {
         }
     },
 
+    riskReview: {
+        "date": "2027-01-01",
+        "report": "專題研究/2027-01-01全球事件關聯與風險重評.md",
+        "verdict": "美古外交與民生中斷風險高，跨區連鎖中斷風險中等。臺海近三日通報未提供足以調升或調降雙軸警戒的新證據。",
+        "items": [
+            {
+                "risk": "跨區連鎖中斷",
+                "level": "中",
+                "confidence": "中",
+                "summary": "加勒比海已發生直接衝突，跨區影響目前以外交與政策表態最明確。未找到足以調高臺海雙軸燈號的新增證據。",
+                "filePath": "專題研究/2027-01-01全球事件關聯與風險重評.md"
+            },
+            {
+                "risk": "跨區資源排擠",
+                "level": "中",
+                "confidence": "低",
+                "summary": "美國同時處理加勒比海、歐洲與印太事務。公開資料能確認並行承諾，尚難量化交付排擠。",
+                "filePath": "專題研究/2027-01-01美國多區域政策與資源分配.md"
+            },
+            {
+                "risk": "政治對立擴大",
+                "level": "中",
+                "confidence": "中",
+                "summary": "中俄在安理會協調、朝俄重申支持、中古有民生援助。這些證據支持逐對分析，無法證明五國聯合行動。",
+                "filePath": "專題研究/2027-01-01中國、俄羅斯、北韓、伊朗與古巴合作辨析.md"
+            },
+            {
+                "risk": "海上誤判與摩擦",
+                "level": "中",
+                "confidence": "中",
+                "summary": "三處海域均有活動通報。各方統計範圍與期間不同，無法由數量推出聯合封鎖。",
+                "filePath": "專題研究/2027-01-01東海、臺海與南海的區域安全.md"
+            },
+            {
+                "risk": "美古外交與民生中斷",
+                "level": "高",
+                "confidence": "高",
+                "summary": "美古斷交及既有能源短缺已直接影響當地。外交接觸可能緩和局勢，目前無從認定正式復交。",
+                "filePath": "專題研究/2027-01-01拉丁美洲與加勒比海危機.md"
+            },
+            {
+                "risk": "東亞能源到貨延誤",
+                "level": "中",
+                "confidence": "中",
+                "summary": "海灣航運受阻會影響亞洲進口，但替代路線可緩衝。尚無足夠資料確認臺日韓同步短缺。",
+                "filePath": "專題研究/2027-01-01中東能源與全球海運安全.md"
+            },
+            {
+                "risk": "科技供應與付款受阻",
+                "level": "中",
+                "confidence": "中",
+                "summary": "美中政策限制涉及不同產品及交易對象。現有資料支持提高合規查核優先度，無法推定全面斷供。",
+                "filePath": "專題研究/2027-01-01半導體、稀土與金融制裁的連鎖影響.md"
+            }
+        ]
+    },
+    briefingDate: '2027-01-01',
+    briefing: [
+        {
+            "id": "brief-20270101-0",
+            "theater": "臺海與美中關係",
+            "status": "2027-01-01",
+            "badge": "blue",
+            "title": "臺海動態、軍售程序與美中貿易",
+            "points": [
+                "賴清德在元旦呼籲兩岸共同維持和平現狀，並主張強化防衛。習近平前一日重申統一目標。",
+                "美國總統川普簽署法案，對中國相關車輛在美國的進口、製造與銷售設下至少 15 年的限制。",
+                "美國「豪豬法案」完成立法，簡化部分對臺軍售程序。",
+                "美聯社報導，美國先進晶片出口管制法案預計元旦成法。"
+            ],
+            "links": [
+                {
+                    "name": "臺灣與中國",
+                    "url": "https://apnews.com/article/fa20009cd3acf4046fdb10996effae67"
+                },
+                {
+                    "name": "美國與中國",
+                    "url": "https://apnews.com/article/c5a9fdb08871ad61013e6ed2a78d191d"
+                },
+                {
+                    "name": "臺灣與美國",
+                    "label": "白宮",
+                    "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/"
+                },
+                {
+                    "name": "美國與中國",
+                    "label": "AP",
+                    "url": "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+                }
+            ]
+        },
+        {
+            "id": "brief-20270101-1",
+            "theater": "東北亞與南海",
+            "status": "2027-01-01",
+            "badge": "blue",
+            "title": "日本防衛預算、美韓協商與南海觀測",
+            "points": [
+                "日本內閣通過逾 13.4 兆日圓的新年度防衛預算案，重點包括無人機與匿蹤打擊能力。日方關注中國海軍向太平洋深處活動。",
+                "韓國總統李在明表示，首艘核動力潛艦已開始籌備，向美方取得核燃料的問題仍未解決。",
+                "菲軍稱 12 月 22–28 日在南海四處海域記錄 13 艘中國海軍及海警船。",
+                "金正恩在新年前重申支持俄羅斯。"
+            ],
+            "links": [
+                {
+                    "name": "日本與中國",
+                    "url": "https://apnews.com/article/5587205315623281aa50101d5514ec9c"
+                },
+                {
+                    "name": "韓國與美國",
+                    "url": "https://apnews.com/article/8c655e7685e10b8299443a1d6c42287e"
+                },
+                {
+                    "name": "菲律賓與中國",
+                    "label": "菲律賓通訊社",
+                    "url": "https://www.pna.gov.ph/article/13-chinese-ships-detected-in-4-key-wps-features-during-christmas-season"
+                },
+                {
+                    "name": "北韓與俄羅斯",
+                    "label": "韓聯社",
+                    "url": "https://en.yna.co.kr/topics/summit/view/AEN20261231000300315"
+                }
+            ]
+        },
+        {
+            "id": "brief-20270101-2",
+            "theater": "美古危機、北韓與俄烏",
+            "status": "2027-01-01",
+            "badge": "blue",
+            "title": "美軍空襲哈瓦那，古巴宣布斷交",
+            "points": [
+                "美軍於 12 月 28 日空襲哈瓦那海軍造船廠。古巴宣布與美國斷交，12 月 31 日仍表示有對話可能。",
+                "中國於 2026 年 1 月核准援古 8,000 萬美元緊急資金及 6 萬噸大米。此項援助早於美軍空襲。",
+                "據北韓官媒，金正恩譴責美國對古巴的軍事行動，並宣示將繼續擴充核武。",
+                "俄烏雙方於 12 月 31 日開始為期 48 小時的新年停火，並在白俄羅斯交換戰俘，各自接回 350 人。"
+            ],
+            "links": [
+                {
+                    "name": "美國與古巴",
+                    "url": "https://apnews.com/article/16aac6eb07ca531a96da00db1421c91e"
+                },
+                {
+                    "name": "中國與古巴",
+                    "label": "格拉瑪報",
+                    "url": "https://www.granma.cu/mundo/2026-01-20/aprueba-xi-jinping-nueva-ronda-de-ayuda-de-la-republica-popular-china-a-cuba"
+                },
+                {
+                    "name": "北韓與美國",
+                    "url": "https://apnews.com/article/a9685f15332f37317ac92d8c564b2bd1"
+                },
+                {
+                    "name": "俄羅斯與烏克蘭",
+                    "url": "https://apnews.com/article/bd174b4676c52a669054ea42af13f14a"
+                }
+            ]
+        }
+    ],
     highlights: [
         {
             id: 'taiwan-2026',

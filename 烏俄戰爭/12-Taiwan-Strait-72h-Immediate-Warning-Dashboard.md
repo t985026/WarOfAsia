@@ -1,4 +1,21 @@
 # Report C｜台海 72 小時 Immediate Warning Dashboard
+
+> [全球事件關聯與風險重評](../專題研究/2027-01-01全球事件關聯與風險重評.md)（2027-01-01）　美古外交與民生中斷風險高，跨區連鎖中斷風險中等。臺海近三日通報未提供足以調升或調降雙軸警戒的新證據。
+
+## 2027-01-01 更新｜連續三日海空通報
+
+臺灣空軍連續三份通報涵蓋 2026 年 12 月 29 日至 2027 年 1 月 1 日，每日統計至臺北時間 06:00。
+
+| 截止日與來源 | 共機架次 | 共艦艘數 | 公務船艘數 | 空飄氣球顆數 |
+| --- | ---: | ---: | ---: | ---: |
+| [12 月 30 日](https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59503) | 5 | 5 | 1 | 1 |
+| [12 月 31 日](https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59511) | 1 | 7 | 5 | 2 |
+| [1 月 1 日](https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59513) | 未列 | 5 | 未列 | 1 |
+
+「未列」表示通報文字未列該類數字。三日可能重複觀測同一艦艇，艘數不跨日加總。這組資料無法單獨確認封鎖或動員。
+
+---
+
 ## Dual-Axis Dashboard: Maritime Quarantine + Amphibious Invasion
 
 > **版本**：v1.0  

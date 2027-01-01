@@ -1,4 +1,19 @@
 # 俄烏全面戰爭前導預警矩陣
+
+## 2027-01-01 更新｜戰前矩陣的時間邊界
+
+俄烏於 12 月 31 日啟動 48 小時停火，各接回 350 名戰俘。
+
+**判讀與應用**　把換俘記入戰時人道協調紀錄。回測 2022 年開戰前的預警能力時，應排除這筆事後資訊，以免高估模型表現。
+
+[美聯社｜俄烏換俘](https://apnews.com/article/bd174b4676c52a669054ea42af13f14a)
+
+12 月 31 日韓聯社引述北韓官媒，金正恩在新年前向普丁重申支持。這是政治承諾，沒有提供可據以更新派兵規模的數據。 [韓聯社](https://en.yna.co.kr/topics/summit/view/AEN20261231000300315)
+
+烏克蘭總統府說明雙方議定三段節慶停火，涵蓋聖誕、新年與舊曆聖誕。元旦的 48 小時只是其中一段，後續時段仍須另核履約情況。 [烏克蘭總統府](https://www.president.gov.ua/en/news/vdalosya-uzgoditi-pripinennya-vognyu-na-tri-periodi-rizdvo-n-107821)
+
+---
+
 ## F1–F72 Consolidated Warning Matrix
 
 > 版本：v1.0  

@@ -26,6 +26,8 @@
                 <a href="../index.html" class="quick-doc-btn" style="text-decoration:none;">🏠 總首頁</a>
                 <a href="../wargame/index.html" class="quick-doc-btn" style="text-decoration:none; border-color:var(--color-yellow); color:#fde68a; background:rgba(245,158,11,0.16);">🎮 v3.0 寫實六邊形兵推</a>
                 <button class="quick-doc-btn" data-title="臺海 72 小時雙軸即時預警儀表板 (Report C)" data-path="烏俄戰爭/12-Taiwan-Strait-72h-Immediate-Warning-Dashboard.md">📡 72h 雙軸報告</button>
+                <button class="quick-doc-btn" data-title="2027-01-01 各國情勢與關係" data-path="專題研究/2027-01-01各國情勢與關係.md">2027 元旦各國關係</button>
+                <button class="quick-doc-btn" data-title="美國與古巴危機｜哈瓦那空襲與斷交" data-path="專題研究/2027-01-01美國與古巴危機.md">美古危機</button>
                 <button class="quick-doc-btn" data-title="2026 年度亞太與全球軍力情勢總更新報告" data-path="專題研究/2026年度亞太與全球軍力情勢總更新報告.md">📊 2026 軍力總報</button>
                 <button class="quick-doc-btn" data-title="亞太區域兵推與防衛架構 綜合整合報告" data-path="亞太區域兵推與防衛架構_綜合整合報告.md">📄 綜合報告</button>
                 <a href="https://github.com/t985026/WarOfAsia" target="_blank" rel="noopener noreferrer" class="github-link">GitHub</a>
@@ -43,7 +45,7 @@
         <button class="nav-tab active" data-tab="tab-dashboard">🚨 雙軸預警與戰情儀表板</button>
         <button class="nav-tab" data-tab="tab-map">🗺️ 亞太戰術態勢與飛彈覆蓋圖</button>
         <button class="nav-tab" data-tab="tab-timeline">🌐 四國聯合兵棋時間軸 (T-90d ~ T+30d)</button>
-        <button class="nav-tab" data-tab="tab-library">🔬 預警模型與專題圖書館 (15)</button>
+        <button class="nav-tab" data-tab="tab-library">🔬 預警模型與專題圖書館 (26)</button>
         <button class="nav-tab" data-tab="tab-simulator">⚔️ 戰略決策樹兵推模擬器 (5想定)</button>
     </nav>
 
@@ -60,6 +62,12 @@
                     <button class="btn-toggle" id="btn-reset-all" style="flex:none; padding:4px 10px;">重置全綠</button>
                 </div>
 
+                <details style="padding:8px 14px;line-height:1.6;font-size:0.85rem">
+                    <summary style="cursor:pointer">2027-01-01 風險重評｜下方為歷史基準模擬</summary>
+                    <p id="risk-verdict"></p>
+                    <div id="risk-reports"></div>
+                </details>
+
                 <!-- 指標即時統計與 5 組情境預設 -->
                 <div class="metric-summary-toolbar">
                     <div class="summary-chips-row">
@@ -69,7 +77,7 @@
                     </div>
                     <div class="preset-buttons-row">
                         <span class="preset-label">⚡ 情境預設：</span>
-                        <button class="btn-preset active-preset" data-preset="baseline2026" title="載入 2026 Q4 公開實況基準 (Axis A ORANGE / Axis B ORANGE-LOW)">🟠 2026 Q4 實況</button>
+                        <button class="btn-preset active-preset" data-preset="baseline2026" title="載入 2026 Q4 公開實況基準 (Axis A ORANGE / Axis B ORANGE-LOW)">🟠 2026 Q4 歷史基準</button>
                         <button class="btn-preset" data-preset="normal">🟢 背景常態</button>
                         <button class="btn-preset" data-preset="quarantine" title="Axis A 海警強制登檢、航商停保與海纜斷裂">⚓ 海上隔離</button>
                         <button class="btn-preset" data-preset="crisis" title="Axis A+B 雙軸收斂：T-72h 最後臨戰狀態">🔴 雙軸臨戰</button>
@@ -419,10 +427,10 @@
                 <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
                     <h2>🔬 雙軸預警模型、俄烏前奏與專題劇本圖書館</h2>
                     <div class="library-filter-bar">
-                        <button class="filter-btn active" data-filter="all">全部 (15)</button>
+                        <button class="filter-btn active" data-filter="all">全部 (26)</button>
                         <button class="filter-btn" data-filter="prelude">預警模型 (5)</button>
                         <button class="filter-btn" data-filter="scenario">情境劇本 (5)</button>
-                        <button class="filter-btn" data-filter="research">專題研究 (4)</button>
+                        <button class="filter-btn" data-filter="research">專題研究 (15)</button>
                         <button class="filter-btn" data-filter="joint">聯合兵棋 (1)</button>
                         <input type="text" class="search-input" id="lib-search-input" placeholder="🔍 搜尋關鍵字 (如: 雙軸, C1-C32, 332艦, CSIS)...">
                     </div>

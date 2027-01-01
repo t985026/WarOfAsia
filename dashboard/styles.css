@@ -1871,3 +1871,7 @@ body {
     .dual-axis-panel, .domain-bars-grid, .sim-layout-grid { grid-template-columns: 1fr; }
     .ladder-steps { grid-template-columns: repeat(2, 1fr); }
 }
+
+#risk-reports { display: grid; gap: 6px; margin-top: 8px; }
+#risk-reports button { background: rgba(56,189,248,.08); color: #bae6fd; border: 1px solid rgba(56,189,248,.35); border-radius: 6px; padding: 8px; text-align: left; cursor: pointer; }
+#risk-reports button:is(:hover,:focus-visible) { background: rgba(56,189,248,.2); }

@@ -1,4 +1,21 @@
 # Report A｜台海「海上隔離／檢疫／局部封鎖」前導模型
+
+> [全球事件關聯與風險重評](../專題研究/2027-01-01全球事件關聯與風險重評.md)（2027-01-01）　美古外交與民生中斷風險高，跨區連鎖中斷風險中等。臺海近三日通報未提供足以調升或調降雙軸警戒的新證據。
+
+## 2027-01-01 更新｜海上活動與商船通行
+
+空軍公布，2026 年 12 月 31 日 06 時至元旦 06 時在臺海周邊偵獲共艦 5 艘。
+
+**判讀與應用**　要判讀航運是否受限，仍需核對航商公告、港口靠泊紀錄與實際改道原因。單憑艦數無法確認強制檢查或封鎖。
+
+[空軍元旦通報](https://air.mnd.gov.tw/TW/News/News_Detail.aspx?CID=213&ID=59513) · [CSIS 封鎖兵推](https://www.csis.org/analysis/lights-out-wargaming-chinese-blockade-taiwan)
+
+菲軍稱 12 月 22–28 日在南海四處海域記錄到 13 艘中國海軍及海警船，12 月 8–14 日曾記錄 26 艘。兩個觀測週不相鄰，不能由此認定持續降溫。 [菲律賓通訊社](https://www.pna.gov.ph/article/13-chinese-ships-detected-in-4-key-wps-features-during-christmas-season)
+
+聯合國向安理會簡報，波斯灣能源出口量因替代路線等因素大致恢復，但仍有商船及船員受困。研判航運時須分開追蹤出口量、正常航線通行與船員安全。 [聯合國政治與建設和平事務部](https://dppa.un.org/en/node/137371)
+
+---
+
 ## Maritime Quarantine / Inspection / Limited Blockade Warning Model
 
 > **版本**：v1.0  

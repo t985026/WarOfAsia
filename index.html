@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WarOfAsia 亞太戰略兵推與多戰區模擬平台 (2026)</title>
+    <title>WarOfAsia 亞太戰略兵推與多戰區模擬平台</title>
     <style>
         :root {
             --bg: #060b14;
@@ -137,7 +137,7 @@
             <div>
                 <span class="eyebrow" id="portal-updated">2026 Q4 Dual-Axis Warning × v3.0 Wargame</span>
                 <h1>亞太戰略兵推、雙軸預警模擬與<br>寫實經緯度六邊形作戰平臺</h1>
-                <p>整合 2026 Q4 最新臺海、日韓與烏俄公開軍力數據、Report C 雙軸預警模型（Axis A 海上隔離／Axis B 全面登陸），以及支援一鍵匯入前導態勢之 v3.0 寫實經緯度六邊形兵推！</p>
+                <p>整合 2026 Q4 臺海、日韓與烏俄公開軍力數據、Report C 雙軸預警模型（Axis A 海上隔離／Axis B 全面登陸），以及支援一鍵匯入前導態勢之 v3.0 寫實經緯度六邊形兵推！</p>
                 <div class="cta-row">
                     <a class="btn btn-primary" href="./dashboard/index.html">🚨 進入雙軸預警模擬器</a>
                     <a class="btn btn-amber" href="./wargame/index.html">⬡ 開啟 v3.0 寫實兵推 (國軍＋美日AI)</a>
@@ -178,8 +178,19 @@
             </div>
         </section>
 
+        <div class="section-title"><span>🌏 2027-01-01 各國情勢與關係</span><a class="btn btn-dark" href="./專題研究/2027-01-01各國情勢與關係.md">閱讀研判與來源</a></div>
+        <section class="cards-3" id="briefing"></section>
+        <div class="section-title"><span>未來 30 日風險評估</span><a id="review-link" class="btn btn-dark">查看關聯圖與評估方法</a></div>
+        <p id="review-verdict"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>情境與報告</th><th>風險</th><th>信心</th><th>研判依據</th></tr></thead>
+                <tbody id="review-rows"></tbody>
+            </table>
+        </div>
+
         <div class="section-title">
-            <span>🌍 2026 最新情勢重點</span>
+            <span>🌍 2026 Q4 軍力背景</span>
             <small id="intel-date"></small>
         </div>
         <section class="cards-3" id="intel-cards"></section>
@@ -212,7 +223,7 @@
         (function () {
             const d = window.WAR_2026_INTEL;
             if (!d) return;
-            document.getElementById('portal-updated').textContent = `${d.edition} • 更新 ${d.updatedAt}`;
+            document.getElementById('portal-updated').textContent = `${d.edition} • 軍力基準 ${d.updatedAt}`;
             document.getElementById('intel-date').textContent = `資料更新日期：${d.updatedAt}`;
 
             document.getElementById('kpi-grid').innerHTML = d.kpiCards.map(k => `
@@ -223,13 +234,22 @@
                 </div>
             `).join('');
 
-            document.getElementById('intel-cards').innerHTML = d.highlights.map(h => `
+            const review = d.riskReview;
+            document.getElementById('review-link').href = './' + review.report;
+            document.getElementById('review-verdict').textContent = review.date + ' ｜ ' + review.verdict;
+            document.getElementById('review-rows').innerHTML = review.items.map(item => `
+                <tr><td><a href="./${item.filePath}">${item.risk}</a></td>
+                <td><span class="tag ${item.level === '高' ? 'red' : 'yellow'}">${item.level}</span></td>
+                <td>${item.confidence}</td><td>${item.summary}</td></tr>`).join('');
+            const renderCards = cards => cards.map(h => `
                 <article class="module-card">
                     <span class="tag ${h.badge}">${h.theater} • ${h.status}</span>
                     <h3>${h.title}</h3>
-                    <ul>${h.points.map(p => `<li>${p}</li>`).join('')}</ul>
+                    <ul>${h.points.map((p,i) => `<li>${p} ${h.links ? `<a href="${h.links[i].url}">${h.links[i].label || "AP"}</a>` : ""}</li>`).join('')}</ul>
                 </article>
             `).join('');
+            document.getElementById('briefing').innerHTML = renderCards(d.briefing);
+            document.getElementById('intel-cards').innerHTML = renderCards(d.highlights);
 
             document.getElementById('force-table-body').innerHTML = d.forceComparison.map(r => `
                 <tr>

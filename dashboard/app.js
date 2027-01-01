@@ -7,7 +7,7 @@
  *  3) 六大領域分類風險矩陣與 5 組情境預設（開局預設載入 2026 Q4 公開實況基準）
  *  4) 一鍵橋接至 v3.0 六邊形實戰兵推 (localStorage + URL query)
  *  5) 亞太 SVG 戰術地圖（火箭軍射程弧／海纜／島鏈圖層切換 + 7 大 2026 節點）
- *  6) 時間軸 Player、15 份研究與預警模型圖書館、5 想定戰略決策樹＋決策歷程
+ *  6) 時間軸 Player、26 份研究與預警模型圖書館、5 想定戰略決策樹＋決策歷程
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -128,6 +128,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === 頁籤與頂部快速文件按鈕 ===
     function setupTabNavigation() {
+        const review = INTEL?.riskReview;
+        if (review) {
+            document.getElementById('risk-verdict').textContent = review.verdict;
+            const reports = document.getElementById('risk-reports');
+            review.items.forEach(item => {
+                const doc = WAR.researchLibrary.find(d => d.filePath === item.filePath);
+                if (!doc) return;
+                const button = document.createElement('button');
+                button.className = 'quick-doc-btn';
+                button.textContent = item.risk + ' ｜ ' + item.level + '風險';
+                button.addEventListener('click', () => openDocModal(doc));
+                reports.appendChild(button);
+            });
+        }
         navTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 const targetTabId = tab.getAttribute('data-tab');
@@ -775,6 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const filteredDocs = WAR.researchLibrary.filter(doc => {
             const matchesCat = (currentLibFilter === 'all') || (doc.category === currentLibFilter);
             const matchesSearch = !currentLibSearch ||
+                (doc.updateNote && ('2027-01-01 ' + doc.updateNote).toLowerCase().includes(currentLibSearch)) ||
                 doc.title.toLowerCase().includes(currentLibSearch) ||
                 doc.summary.toLowerCase().includes(currentLibSearch) ||
                 doc.tags.some(t => t.toLowerCase().includes(currentLibSearch));
@@ -789,7 +804,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="lib-cat-badge">${doc.categoryName}</span>
                     <div class="lib-card-title">${doc.title}</div>
                     <div class="lib-word-count">📊 約 ${doc.wordCount} | Markdown</div>
-                    <div class="lib-summary">${doc.summary}</div>
+                    <div class="lib-summary">${doc.updateNote ? '2027-01-01｜' + doc.updateNote + '<br>' : ''}${doc.summary}</div>
                     <div class="lib-tags">${doc.tags.map(t => `<span class="tag-badge">#${t}</span>`).join('')}</div>
                 </div>
                 <button class="btn-read-doc">📖 查閱報告全文與重點</button>
@@ -833,6 +848,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const mdText = await response.text();
             if (typeof marked !== 'undefined' && marked.parse) {
                 viewFull.innerHTML = `<div class="markdown-rendered-body">${marked.parse(mdText)}</div>`;
+                // Resolve report links relative to the source Markdown, not dashboard/index.html.
+                viewFull.querySelectorAll('a[href]').forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (/^\.{1,2}\//.test(href)) link.href = new URL(href, response.url).href;
+                });
                 const mermaidCodes = viewFull.querySelectorAll('code.language-mermaid');
                 if (mermaidCodes.length > 0) {
                     mermaidCodes.forEach(codeNode => {
