@@ -7,7 +7,7 @@
  *  3) 六大領域分類風險矩陣與 5 組情境預設（開局預設載入 2026 Q4 公開實況基準）
  *  4) 一鍵橋接至 v3.0 六邊形實戰兵推 (localStorage + URL query)
  *  5) 亞太 SVG 戰術地圖（火箭軍射程弧／海纜／島鏈圖層切換 + 7 大 2026 節點）
- *  6) 時間軸 Player、26 份研究與預警模型圖書館、5 想定戰略決策樹＋決策歷程
+ *  6) 時間軸 Player、27 份研究與預警模型圖書館、5 想定戰略決策樹＋決策歷程
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -128,6 +128,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === 頁籤與頂部快速文件按鈕 ===
     function setupTabNavigation() {
+        const wartime = INTEL?.wartime;
+        if (wartime) {
+            const selector = document.getElementById('war-case');
+            wartime.cases.forEach(([name], i) => selector.add(new Option(name, String(i))));
+            const showCase = () => {
+                const [, allies, us, impact] = wartime.cases[selector.selectedIndex];
+                document.getElementById('war-impact').textContent = impact;
+                document.getElementById('war-allies').textContent = '日韓｜' + allies;
+                document.getElementById('war-us').textContent = '美國｜' + us;
+            };
+            selector.addEventListener('change', showCase);
+            showCase();
+            const report = WAR.researchLibrary.find(d => d.filePath === wartime.filePath);
+            document.getElementById('war-report').addEventListener('click', () => openDocModal(report));
+        }
         const review = INTEL?.riskReview;
         if (review) {
             document.getElementById('risk-verdict').textContent = review.verdict;

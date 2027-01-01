@@ -1875,3 +1875,8 @@ body {
 #risk-reports { display: grid; gap: 6px; margin-top: 8px; }
 #risk-reports button { background: rgba(56,189,248,.08); color: #bae6fd; border: 1px solid rgba(56,189,248,.35); border-radius: 6px; padding: 8px; text-align: left; cursor: pointer; }
 #risk-reports button:is(:hover,:focus-visible) { background: rgba(56,189,248,.2); }
+
+.wartime-panel { padding: 10px 14px; font-size: .85rem; line-height: 1.6; }
+.wartime-panel summary { cursor: pointer; color: #bae6fd; }
+.wartime-panel select { display: block; width: 100%; margin: 6px 0; padding: 6px; background: #112333; color: white; border: 1px solid #44718a; border-radius: 5px; }
+.wartime-panel p { margin: 5px 0; }

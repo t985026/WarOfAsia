@@ -75,3 +75,17 @@ for (const [axis, factor, expected] of [['quarantine', 0.65, 46], ['invasion', 0
     assert(read(review.report).includes(expected + ' 分'));
 }
 console.log('OK', topics.length, 'topics,', docs.length, 'documents');
+
+const wartime = context.window.WAR_2026_INTEL.wartime;
+assert.equal(wartime.cases.length, 4);
+assert.equal(elements['war-link'].href, './' + wartime.filePath);
+assert(docs.some(d => d.filePath === wartime.filePath));
+const warText = read(wartime.filePath);
+for (const row of wartime.cases) {
+    assert.equal(row.length, 4);
+    assert(row.every(field => warText.includes(field)));
+}
+for (const [, target] of warText.matchAll(/\]\((\.\/[^)]+)\)/g)) {
+    assert(fs.existsSync(path.resolve(path.dirname(wartime.filePath), target)));
+}
+console.log('OK 4 wartime scenarios');

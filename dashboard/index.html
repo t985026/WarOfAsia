@@ -45,7 +45,7 @@
         <button class="nav-tab active" data-tab="tab-dashboard">🚨 雙軸預警與戰情儀表板</button>
         <button class="nav-tab" data-tab="tab-map">🗺️ 亞太戰術態勢與飛彈覆蓋圖</button>
         <button class="nav-tab" data-tab="tab-timeline">🌐 四國聯合兵棋時間軸 (T-90d ~ T+30d)</button>
-        <button class="nav-tab" data-tab="tab-library">🔬 預警模型與專題圖書館 (26)</button>
+        <button class="nav-tab" data-tab="tab-library">🔬 預警模型與專題圖書館 (27)</button>
         <button class="nav-tab" data-tab="tab-simulator">⚔️ 戰略決策樹兵推模擬器 (5想定)</button>
     </nav>
 
@@ -62,6 +62,17 @@
                     <button class="btn-toggle" id="btn-reset-all" style="flex:none; padding:4px 10px;">重置全綠</button>
                 </div>
 
+                <details class="wartime-panel">
+                    <summary>若臺海已開戰｜比較跨區牽制</summary>
+                    <label for="war-case">其他地區局勢（假設）</label>
+                    <select id="war-case"></select>
+                    <div aria-live="polite">
+                        <strong id="war-impact"></strong>
+                        <p id="war-allies"></p>
+                        <p id="war-us"></p>
+                    </div>
+                    <button type="button" class="btn-toggle" id="war-report">查看串聯證據與限制</button>
+                </details>
                 <details style="padding:8px 14px;line-height:1.6;font-size:0.85rem">
                     <summary style="cursor:pointer">2027-01-01 風險重評｜下方為歷史基準模擬</summary>
                     <p id="risk-verdict"></p>
@@ -427,10 +438,10 @@
                 <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
                     <h2>🔬 雙軸預警模型、俄烏前奏與專題劇本圖書館</h2>
                     <div class="library-filter-bar">
-                        <button class="filter-btn active" data-filter="all">全部 (26)</button>
+                        <button class="filter-btn active" data-filter="all">全部 (27)</button>
                         <button class="filter-btn" data-filter="prelude">預警模型 (5)</button>
                         <button class="filter-btn" data-filter="scenario">情境劇本 (5)</button>
-                        <button class="filter-btn" data-filter="research">專題研究 (15)</button>
+                        <button class="filter-btn" data-filter="research">專題研究 (16)</button>
                         <button class="filter-btn" data-filter="joint">聯合兵棋 (1)</button>
                         <input type="text" class="search-input" id="lib-search-input" placeholder="🔍 搜尋關鍵字 (如: 雙軸, C1-C32, 332艦, CSIS)...">
                     </div>

@@ -182,6 +182,7 @@
         <section class="cards-3" id="briefing"></section>
         <div class="section-title"><span>未來 30 日風險評估</span><a id="review-link" class="btn btn-dark">查看關聯圖與評估方法</a></div>
         <p id="review-verdict"></p>
+        <p style="margin:12px 0">若臺海已開戰，俄朝能否牽制日韓？古巴能否牽制美國？ <a class="btn btn-dark" id="war-link">比較四種戰時情境</a></p>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>情境與報告</th><th>風險</th><th>信心</th><th>研判依據</th></tr></thead>
@@ -234,6 +235,7 @@
                 </div>
             `).join('');
 
+            document.getElementById('war-link').href = './' + d.wartime.filePath;
             const review = d.riskReview;
             document.getElementById('review-link').href = './' + review.report;
             document.getElementById('review-verdict').textContent = review.date + ' ｜ ' + review.verdict;
