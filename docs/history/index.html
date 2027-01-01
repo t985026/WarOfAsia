@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WarOfAsia ｜ 1900–2027 歷史資料檢索</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1625;color:#edf4fb;font:16px/1.6 system-ui,sans-serif}main{max-width:1420px;margin:auto;padding:3vw}a{color:#87ddff}h1{font-size:clamp(24px,4vw,40px);margin:1rem 0 0}p,footer,summary{color:#b9cde1}nav,form,.pager,.decades{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}button,input{font:inherit;padding:6px 11px;color:inherit;background:#142942;border:1px solid #395571;border-radius:6px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:#91e4db;color:#0a1925;font-weight:600}button:disabled{opacity:.5}input[type=number]{width:100px}#q{width:100%}label:first-child{flex:1 1 240px}.decades button{font-size:13px;padding:4px 9px}.scroll{overflow:auto;max-height:64vh}table{width:100%;min-width:740px;border-collapse:collapse;font-size:14px;line-height:1.5}th,td{padding:11px;text-align:left;border-bottom:1px solid #253c51;vertical-align:top}th{position:sticky;top:0;background:#20374e;white-space:nowrap}td:first-child{white-space:nowrap}tbody tr:hover{background:#10273e}#count{margin-right:auto}.anomaly{display:inline-block;margin-top:4px;padding:1px 6px;font-size:12px;border-radius:4px;background:#4b2b12;color:#ffd08a;border:1px solid #9f6023}footer{font-size:14px}details{margin-top:18px}
+</style>
+<main>
+<a href="../../index.html">← WarOfAsia</a>　<a href="../../專題研究/1900-2027戰役條約與政治變遷.md">中文年表與協定解讀</a>　<a href="README.md">資料說明與限制</a>
+<h1>1900–2027 歷史資料檢索（七表）</h1>
+<p>資料整理至 2027 年 1 月 1 日；前六表來自公開學術資料庫，第七表「關鍵補編」補足 1900–1989 條約、2008–2026 戰爭、2013–2026 同盟變動與重大政治轉折。切換資料表可保留相同年份及關鍵字。</p>
+<nav id="tabs" aria-label="選擇資料表"></nav>
+<div class="decades" id="decades" aria-label="年代快速篩選"></div>
+<form id="filters">
+<label>關鍵字<input id="q" type="search" placeholder="半島、臺灣、北約、停火、條約、QID、#233…"></label>
+<label>起年 <input id="from" type="number" min="1900" max="2027" value="1900"></label>
+<label>迄年 <input id="to" type="number" min="1900" max="2027" value="2027"></label>
+<button type="button" id="focus-btn" aria-pressed="false" title="僅顯示臺灣、中國、日本、兩韓、美、俄、烏、菲、伊朗、古巴、委內瑞拉等專案關鍵國">僅看關鍵國</button>
+<button type="reset">重設</button>
+</form>
+<p id="note"></p>
+<p id="decade-link"></p>
+<div class="pager"><output id="count" aria-live="polite"></output><button id="prev">上一頁</button><button id="next">下一頁</button></div>
+<div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+<footer>
+<p>前六表原始名稱以英文為主，支援常用國家與組織中文別名。空白欄位以「—」顯示，不能當成零或目前有效。戰役表標示「⚠ 標年待核」者為原始 Wikidata 標年異常，保留原識別碼供核對。</p>
+<details><summary>來源、署名與使用限制</summary>
+<p>戰役採 Tristan Hotham / Wikidata <a href="https://github.com/Tristan-Hotham/every-battle">Every Battle</a>，篩選及重排，CC BY 4.0。戰爭與同盟採 <a href="https://correlatesofwar.org/data-sets/">Correlates of War</a>，Sarkees & Wayman (2010)、Gibler (2009)。</p>
+<p>衝突年度採 UCDP/PRIO 26.1，Davies, Pettersson & Öberg (2026) 及 Gleditsch et al. (2002)，節選欄位並翻譯分類，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。政體採 V-Dem v16 經 Our World in Data 處理。</p>
+<p>和平協議為 Christine Bell et al., PA-X v10 (2026) 的專案相關選錄，版權與資料庫權利歸 University of Edinburgh，主題翻譯及節選依 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>，限非商業研究。<a href="https://www.peaceagreements.org/downloads/">原庫</a> · <a href="README.md">方法與完整引註</a></p>
+<p>第七表「關鍵補編」為本站人工編撰之中文結構化索引，對齊專案《1900–2027 戰役、條約與政治變遷》與 2027-01-01 專題報告，不可與前六表相加為戰爭次數。</p>
+</details></footer></main>
+<script>window.historySets=[]</script>
+<script src="battles.js"></script><script src="wars.js"></script><script src="conflicts.js"></script>
+<script src="allies.js"></script><script src="peace.js"></script><script src="regimes.js"></script>
+<script src="supplement.js"></script>
+<script src="search.js"></script>
+</html>
