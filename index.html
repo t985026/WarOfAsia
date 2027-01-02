@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WarOfAsia 亞太戰略兵推與多戰區模擬平台</title>
+    <title>WarOfAsia 2027 全面情報分析與亞太戰略兵推平台 (FSIAS v4.0)</title>
     <style>
         :root {
             --bg: #060b14;
@@ -16,6 +16,7 @@
             --red: #f87171;
             --yellow: #fbbf24;
             --green: #4ade80;
+            --cyan: #2dd4bf;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -27,7 +28,7 @@
         }
         .topbar {
             position: sticky; top: 0; z-index: 20;
-            background: rgba(8, 14, 26, 0.9);
+            background: rgba(8, 14, 26, 0.92);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
             padding: 12px 24px;
@@ -42,25 +43,25 @@
             transition: all 0.15s;
         }
         .nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); border-color: var(--border); }
-        .container { max-width: 1180px; margin: 0 auto; padding: 34px 20px 60px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px 60px; }
         .hero {
-            background: linear-gradient(135deg, rgba(14,22,38,0.95), rgba(17,36,64,0.85));
+            background: linear-gradient(135deg, rgba(14,22,38,0.96), rgba(17,36,64,0.88));
             border: 1px solid var(--border); border-radius: 16px;
-            padding: 36px 32px; margin-bottom: 24px;
-            display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center;
+            padding: 32px 30px; margin-bottom: 22px;
+            display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: center;
         }
         .eyebrow {
-            display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px;
+            display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.6px;
             color: var(--blue); background: rgba(56,189,248,0.12);
             border: 1px solid rgba(56,189,248,0.35); border-radius: 999px;
             padding: 4px 12px; margin-bottom: 12px;
         }
-        .hero h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 12px; }
-        .hero p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+        .hero h1 { font-size: 1.92rem; line-height: 1.25; margin-bottom: 12px; }
+        .hero p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
         .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn {
-            text-decoration: none; font-weight: 600; font-size: 0.88rem;
-            padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+            text-decoration: none; font-weight: 600; font-size: 0.86rem;
+            padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border);
             display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s, filter 0.15s;
         }
         .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
@@ -69,42 +70,67 @@
         .btn-dark { background: var(--surface-2); color: var(--text); }
         .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         .kpi-card {
-            background: rgba(6,11,20,0.65); border: 1px solid var(--border);
+            background: rgba(6,11,20,0.68); border: 1px solid var(--border);
             border-radius: 10px; padding: 14px;
         }
         .kpi-card small { display: block; color: var(--muted); font-size: 0.72rem; }
-        .kpi-card strong { display: block; font-size: 1.28rem; margin: 4px 0 2px; }
+        .kpi-card strong { display: block; font-size: 1.22rem; margin: 4px 0 2px; }
         .kpi-card.blue strong { color: var(--blue); }
         .kpi-card.red strong { color: var(--red); }
         .kpi-card.yellow strong { color: var(--yellow); }
+        .kpi-card.green strong { color: var(--green); }
         .kpi-card span { font-size: 0.7rem; color: var(--muted); }
+        .live-strip {
+            background: linear-gradient(90deg, rgba(248,113,113,0.12), rgba(14,22,38,0.95));
+            border: 1px solid rgba(248,113,113,0.4);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+        }
+        .live-strip-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .live-strip-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+        }
+        .live-item {
+            background: rgba(6,11,20,0.7); border: 1px solid var(--border); border-radius: 8px;
+            padding: 10px 12px; font-size: 0.8rem;
+        }
+        .live-item strong { display: block; color: #f8fafc; margin: 4px 0; font-size: 0.83rem; }
+        .live-item p { color: var(--muted); font-size: 0.74rem; line-height: 1.45; }
         .section-title {
-            font-size: 1.15rem; font-weight: 700; margin: 28px 0 14px;
-            display: flex; justify-content: space-between; align-items: center;
+            font-size: 1.12rem; font-weight: 700; margin: 26px 0 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
         }
         .section-title small { color: var(--muted); font-size: 0.76rem; font-weight: 400; }
+        .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .module-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-            padding: 20px; display: flex; flex-direction: column; gap: 10px;
+            padding: 18px; display: flex; flex-direction: column; gap: 9px;
         }
-        .module-card h3 { font-size: 1.02rem; }
-        .module-card p, .module-card li { font-size: 0.84rem; color: var(--muted); }
+        .module-card h3 { font-size: 0.98rem; }
+        .module-card p, .module-card li { font-size: 0.82rem; color: var(--muted); }
         .module-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+        .module-card a { color: #7dd3fc; }
         .tag {
-            display: inline-block; width: fit-content; font-size: 0.7rem; font-weight: 700;
+            display: inline-block; width: fit-content; font-size: 0.69rem; font-weight: 700;
             padding: 2px 9px; border-radius: 999px;
         }
         .tag.red { background: rgba(248,113,113,0.16); color: #fecaca; border: 1px solid rgba(248,113,113,0.4); }
         .tag.yellow { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
         .tag.blue { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.4); }
+        .tag.green { background: rgba(74,222,128,0.16); color: #bbf7d0; border: 1px solid rgba(74,222,128,0.4); }
         .table-wrap {
             background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-            overflow: hidden;
+            overflow-x: auto;
         }
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
         th { background: var(--surface-2); color: #cbd5e1; font-weight: 700; }
+        td a { color: #7dd3fc; }
         tr:last-child td { border-bottom: none; }
         .col-blue { color: #bae6fd; }
         .col-red { color: #fecaca; }
@@ -114,19 +140,54 @@
         }
         .sources h4 { color: var(--text); margin-bottom: 6px; font-size: 0.84rem; }
         .sources ul { padding-left: 18px; }
-        @media (max-width: 900px) {
+        @media (max-width: 980px) {
             .hero { grid-template-columns: 1fr; padding: 24px; }
+            .cards-4, .live-strip-grid { grid-template-columns: repeat(2, 1fr); }
             .cards-3 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 8px 12px;
+                gap: 6px;
+            }
+            .brand { font-size: 0.94rem; }
+            .nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                gap: 6px;
+                padding-bottom: 2px;
+            }
+            .nav a {
+                white-space: nowrap;
+                flex-shrink: 0;
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+            .container { padding: 18px 12px 44px; }
+            .hero { padding: 20px 16px; gap: 16px; }
+            .hero h1 { font-size: 1.45rem; }
+            .live-strip { padding: 14px 12px; }
+        }
+        @media (max-width: 640px) {
+            .cards-4, .live-strip-grid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .kpi-card { padding: 10px; }
+            .kpi-card strong { font-size: 1.05rem; }
+            .cta-row .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
     <header class="topbar">
-        <div class="brand"><span class="logo">⚔️</span> WarOfAsia 亞太戰略兵推平台</div>
+        <div class="brand"><span class="logo">🛰️</span> WarOfAsia 2027 全面情報分析與戰略兵推平台</div>
         <nav class="nav">
-            <a class="active" href="./index.html">🏠 總首頁</a>
-            <a href="./dashboard/index.html">🚨 戰情預警儀表板</a>
-            <a href="./wargame/index.html">⬡ 多戰區六邊形模擬戰</a>
+            <a class="active" href="./index.html">🏠 總控首頁</a>
+            <a href="./dashboard/index.html">🛰️ 全面情報分析中心 (FSIAS v4.0)</a>
+            <a href="./wargame/index.html">⬡ v3.0 六邊形實戰兵推</a>
+            <a href="./docs/history/index.html">🕰️ 1900–2027 歷史七表</a>
             <a href="./docs/index.md">📚 文件中心</a>
             <a href="https://github.com/t985026/WarOfAsia" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
@@ -135,55 +196,92 @@
     <main class="container">
         <section class="hero">
             <div>
-                <span class="eyebrow" id="portal-updated">2026 Q4 Dual-Axis Warning × v3.0 Wargame</span>
-                <h1>亞太戰略兵推、雙軸預警模擬與<br>寫實經緯度六邊形作戰平臺</h1>
-                <p>整合 2026 Q4 臺海、日韓與烏俄公開軍力數據、Report C 雙軸預警模型（Axis A 海上隔離／Axis B 全面登陸），以及支援一鍵匯入前導態勢之 v3.0 寫實經緯度六邊形兵推！</p>
+                <span class="eyebrow" id="portal-updated">FSIAS v4.0 · 2027-01-02 全面情報分析系統</span>
+                <h1>2027 全面情報分析中心、<br>四態雙軸預警與多戰區實戰兵推</h1>
+                <p>對齊 <strong>2027-01-02</strong> 最新公開來源（OSINT）交叉複查，整合 ICD 203 × Admiralty Code (A1–F6) × ACH 競爭假說反證矩陣 × Report C 四態雙軸預警（含未知待核與證據覆蓋率）、1900–2027 七表歷史先例檢索，以及支援 v2 跨戰區橋接的六邊形實戰兵推。</p>
                 <div class="cta-row">
-                    <a class="btn btn-dark" href="./docs/history/index.html">1900–2027 歷史資料檢索</a>
-                    <a class="btn btn-primary" href="./dashboard/index.html">🚨 進入雙軸預警模擬器</a>
-                    <a class="btn btn-amber" href="./wargame/index.html">⬡ 開啟 v3.0 寫實兵推 (國軍＋美日AI)</a>
-                    <a class="btn btn-dark" href="./專題研究/CSIS兵推分析_下一場戰爭的第一戰_2026臺海登陸推演.md">📄 CSIS 兵推報告</a>
+                    <a class="btn btn-primary" href="./dashboard/index.html">🛰️ 進入 FSIAS v4.0 情報分析中心</a>
+                    <a class="btn btn-amber" href="./wargame/index.html">⬡ 開啟 v3.0 寫實兵推 (v2 跨戰區橋接)</a>
+                    <a class="btn btn-dark" href="./docs/history/index.html">🕰️ 1900–2027 歷史七表檢索</a>
+                    <a class="btn btn-dark" href="./專題研究/2027-01-02全面情報分析總報.md">📑 2027-01-02 全面情報總報</a>
                 </div>
             </div>
             <div class="kpi-grid" id="kpi-grid"></div>
         </section>
 
+        <!-- 2027-01-02 最新全球戰情快報帶（由 shared/intel-data-2027.js 動態驅動） -->
+        <section class="live-strip" id="live-2027-strip">
+            <div class="live-strip-head">
+                <div>
+                    <span class="tag red">LIVE OSINT · 2027-01-02 17:45 UTC+8</span>
+                    <strong style="margin-left:8px; font-size:0.96rem;">最新跨戰區關鍵情報速報（Admiralty 分級 × 去重檢核）</strong>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a class="btn btn-dark" style="padding:5px 11px; font-size:0.78rem;" href="./專題研究/2027-01-02全球局勢與跨戰區更新.md">閱讀 2027-01-02 全球更新</a>
+                    <a class="btn btn-dark" style="padding:5px 11px; font-size:0.78rem;" href="./專題研究/2027-01-02中國AI與空中水下無人系統跨國合作評估.md">無人系統跨國合作評估</a>
+                </div>
+            </div>
+            <div class="live-strip-grid" id="live-events-grid"></div>
+        </section>
+
         <div class="section-title">
-            <span>🧭 三大核心模組</span>
-            <small>統一資料層：shared/force-data-2026.js</small>
+            <span>🧭 四大核心系統模組</span>
+            <small>統一資料層：shared/intel-data-2027.js ＋ shared/force-data-2026.js</small>
         </div>
-        <section class="cards-3">
+        <section class="cards-4">
             <div class="module-card">
-                <span class="tag blue">雙軸預警</span>
-                <h3>🚨 雙軸戰情與動態預警模擬器</h3>
-                <p>整合 36 項雙軸指標（Axis A 海上隔離／Axis B 全面登陸）、五階門檻、六維風險矩陣、火箭軍射程態勢圖、15 份研究圖書館與 5 想定決策樹，支援一鍵匯入實戰兵推。</p>
+                <span class="tag blue">FSIAS v4.0</span>
+                <h3>🛰️ 全面情報分析中心</h3>
+                <p>全球 6 戰區互動圖譜、16 筆 Admiralty 事件流、36 項四態雙軸預警（含未知與覆蓋率）、3 組 ACH 反證矩陣、31 份文獻庫與快照／簡報工作台。</p>
                 <div style="margin-top:auto; padding-top:8px;">
-                    <a class="btn btn-dark" href="./dashboard/index.html" style="width:100%; justify-content:center;">前往預警模擬器 →</a>
+                    <a class="btn btn-primary" href="./dashboard/index.html" style="width:100%; justify-content:center;">開啟分析中心 →</a>
                 </div>
             </div>
             <div class="module-card">
-                <span class="tag yellow">v3.0 寫實兵棋</span>
-                <h3>⬡ 經緯度寫實六邊形模擬戰</h3>
-                <p>30km/格真實經緯度投影、紅灘與中央山脈阻隔、短中遠程飛彈與逐枚 2 攔 1 飽和反導、藍方純國軍＋美日獨立 AI、空軍滯空油料、VLS 返港重裝、水雷／USV、海象與核升級門檻。</p>
+                <span class="tag yellow">Bridge v2</span>
+                <h3>⬡ v3.0 經緯度六邊形兵推</h3>
+                <p>30km/格真實投影、紅灘與中央山脈、逐枚 2 攔 1 反導、藍方國軍＋美日 AI，支援自情報中心一鍵匯入雙軸、海纜、電戰與中東能源負荷參數。</p>
                 <div style="margin-top:auto; padding-top:8px;">
-                    <a class="btn btn-amber" href="./wargame/index.html" style="width:100%; justify-content:center;">開始 v3.0 實戰模擬 →</a>
+                    <a class="btn btn-amber" href="./wargame/index.html" style="width:100%; justify-content:center;">開啟實戰兵推 →</a>
                 </div>
             </div>
             <div class="module-card">
-                <span class="tag red">研究文獻</span>
-                <h3>📚 CSIS 與全社會韌性報告庫</h3>
-                <p>收錄 CSIS 2023 原始 PDF、繁中量化分析、2027 情境演練規範、受限附件 A–E 模板與烏俄戰爭前奏研究系列。</p>
+                <span class="tag green">1900–2027</span>
+                <h3>🕰️ 七表歷史先例檢索</h3>
+                <p>收錄 4,601 筆戰役、戰爭、衝突年度、同盟、PA-X 和平協議、V-Dem 政體與關鍵補編，支援由戰情圖譜一鍵帶關鍵字跳轉查詢。</p>
                 <div style="margin-top:auto; padding-top:8px;">
-                    <a class="btn btn-dark" href="./docs/index.md" style="width:100%; justify-content:center;">瀏覽文件庫 →</a>
+                    <a class="btn btn-dark" href="./docs/history/index.html" style="width:100%; justify-content:center;">進入歷史檢索 →</a>
+                </div>
+            </div>
+            <div class="module-card">
+                <span class="tag red">OSINT 庫</span>
+                <h3>📚 總報、ACH 與韌性文獻</h3>
+                <p>整合 2027-01-02 全面情報總報、事件複查紀錄、CSIS 原始 PDF 量化分析、俄烏 F1–F72 前奏矩陣與中/日/臺/韓全社會防衛總版。</p>
+                <div style="margin-top:auto; padding-top:8px;">
+                    <a class="btn btn-dark" href="./docs/index.md" style="width:100%; justify-content:center;">瀏覽文件中心 →</a>
                 </div>
             </div>
         </section>
 
-        <div class="section-title"><span>🌏 2027-01-01 各國情勢與關係</span><a class="btn btn-dark" href="./專題研究/2027-01-01各國情勢與關係.md">閱讀研判與來源</a></div>
+        <!-- ACH 核心研判與六戰區概覽 -->
+        <div class="section-title">
+            <span>⚖️ 2027-01-02 全球六戰區態勢與 ACH 反證結論</span>
+            <a class="btn btn-dark" href="./dashboard/index.html">於互動矩陣進行 What-If 檢驗 →</a>
+        </div>
+        <section class="cards-3" id="theaters-2027-grid"></section>
+
+        <div class="section-title">
+            <span>🌏 2027-01-01 各國情勢與關係（基準簡報）</span>
+            <a class="btn btn-dark" href="./專題研究/2027-01-01各國情勢與關係.md">閱讀研判與來源</a>
+        </div>
         <section class="cards-3" id="briefing"></section>
-        <div class="section-title"><span>未來 30 日風險評估</span><a id="review-link" class="btn btn-dark">查看關聯圖與評估方法</a></div>
-        <p id="review-verdict"></p>
-        <p style="margin:12px 0">若臺海已開戰，俄朝能否牽制日韓？古巴能否牽制美國？ <a class="btn btn-dark" id="war-link">比較四種戰時情境</a></p>
+
+        <div class="section-title">
+            <span>📊 未來 30 日跨戰區風險評估</span>
+            <a id="review-link" class="btn btn-dark">查看關聯圖與評估方法</a>
+        </div>
+        <p id="review-verdict" style="color:var(--muted); margin-bottom:10px;"></p>
+        <p style="margin:10px 0 14px; font-size:0.9rem;">若臺海已開戰，俄朝能否牽制日韓？古巴／伊朗能否牽制美國？ <a class="btn btn-dark" style="padding:5px 12px; font-size:0.8rem;" id="war-link">比較四種戰時情境</a></p>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>情境與報告</th><th>風險</th><th>信心</th><th>研判依據</th></tr></thead>
@@ -192,13 +290,13 @@
         </div>
 
         <div class="section-title">
-            <span>🌍 2026 Q4 軍力背景</span>
+            <span>🌍 2026 Q4 軍力背景（歷史對照基準）</span>
             <small id="intel-date"></small>
         </div>
         <section class="cards-3" id="intel-cards"></section>
 
         <div class="section-title">
-            <span>⚖️ 2026 軍力與作戰體系對照</span>
+            <span>⚖️ 2026–2027 軍力與作戰體系對照</span>
             <small>公開 OSINT / DoD CMPR / MND 彙整</small>
         </div>
         <div class="table-wrap">
@@ -215,54 +313,89 @@
         </div>
 
         <section class="sources">
-            <h4>📌 資料來源與說明</h4>
+            <h4>📌 資料來源與方法學說明</h4>
             <ul id="source-list"></ul>
         </section>
     </main>
 
     <script src="./shared/force-data-2026.js"></script>
+    <script src="./shared/intel-data-2027.js"></script>
     <script>
         (function () {
             const d = window.WAR_2026_INTEL;
+            const i27 = window.WAR_INTEL_2027;
             if (!d) return;
-            document.getElementById('portal-updated').textContent = `${d.edition} • 軍力基準 ${d.updatedAt}`;
-            document.getElementById('intel-date').textContent = `資料更新日期：${d.updatedAt}`;
 
-            document.getElementById('kpi-grid').innerHTML = d.kpiCards.map(k => `
+            const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+            setText('portal-updated', i27 ? `${i27.meta.edition} • 軍力基準 ${d.updatedAt}` : `${d.edition} • 軍力基準 ${d.updatedAt}`);
+            setText('intel-date', `軍力資料基準：${d.updatedAt}｜最新情報複查：${i27 ? i27.meta.asOfDate : '2027-01-01'}`);
+
+            setHtml('kpi-grid', d.kpiCards.map(k => `
                 <div class="kpi-card ${k.tone}">
                     <small>${k.label}</small>
                     <strong>${k.value}</strong>
                     <span>${k.sub}</span>
                 </div>
-            `).join('');
+            `).join(''));
 
-            document.getElementById('war-link').href = './' + d.wartime.filePath;
+            const warLink = document.getElementById('war-link');
+            if (warLink) warLink.href = './' + d.wartime.filePath;
+
             const review = d.riskReview;
-            document.getElementById('review-link').href = './' + review.report;
-            document.getElementById('review-verdict').textContent = review.date + ' ｜ ' + review.verdict;
-            document.getElementById('review-rows').innerHTML = review.items.map(item => `
+            const reviewLink = document.getElementById('review-link');
+            if (reviewLink) reviewLink.href = './' + review.report;
+            setText('review-verdict', review.date + ' ｜ ' + review.verdict);
+            setHtml('review-rows', review.items.map(item => `
                 <tr><td><a href="./${item.filePath}">${item.risk}</a></td>
                 <td><span class="tag ${item.level === '高' ? 'red' : 'yellow'}">${item.level}</span></td>
-                <td>${item.confidence}</td><td>${item.summary}</td></tr>`).join('');
+                <td>${item.confidence}</td><td>${item.summary}</td></tr>`).join(''));
+
             const renderCards = cards => cards.map(h => `
                 <article class="module-card">
                     <span class="tag ${h.badge}">${h.theater} • ${h.status}</span>
                     <h3>${h.title}</h3>
-                    <ul>${h.points.map((p,i) => `<li>${p} ${h.links ? `<a href="${h.links[i].url}">${h.links[i].label || "AP"}</a>` : ""}</li>`).join('')}</ul>
+                    <ul>${h.points.map((p, i) => `<li>${p} ${h.links ? `<a href="${h.links[i].url}">${h.links[i].label || "AP"}</a>` : ""}</li>`).join('')}</ul>
                 </article>
             `).join('');
-            document.getElementById('briefing').innerHTML = renderCards(d.briefing);
-            document.getElementById('intel-cards').innerHTML = renderCards(d.highlights);
+            setHtml('briefing', renderCards(d.briefing));
+            setHtml('intel-cards', renderCards(d.highlights));
 
-            document.getElementById('force-table-body').innerHTML = d.forceComparison.map(r => `
+            setHtml('force-table-body', d.forceComparison.map(r => `
                 <tr>
                     <td><strong>${r.domain}</strong></td>
                     <td class="col-blue">${r.blue}</td>
                     <td class="col-red">${r.red}</td>
                 </tr>
-            `).join('');
+            `).join(''));
 
-            document.getElementById('source-list').innerHTML = d.sources.map(s => `<li>${s}</li>`).join('');
+            setHtml('source-list', d.sources.map(s => `<li>${s}</li>`).join(''));
+
+            // 渲染 2027-01-02 FSIAS 動態快報與六戰區卡片
+            if (i27) {
+                const topEvents = i27.events.slice(0, 4);
+                setHtml('live-events-grid', topEvents.map(ev => `
+                    <div class="live-item">
+                        <span class="tag ${ev.admiralty.startsWith('A') || ev.admiralty.startsWith('B') ? 'blue' : 'yellow'}">${ev.eventDate} · ${ev.admiralty}</span>
+                        <strong>${ev.title}</strong>
+                        <p>${ev.summary.slice(0, 88)}${ev.summary.length > 88 ? '…' : ''}</p>
+                    </div>
+                `).join(''));
+
+                setHtml('theaters-2027-grid', i27.theaters.map(t => `
+                    <article class="module-card">
+                        <span class="tag ${t.riskLevel === '高' ? 'red' : 'yellow'}">${t.region} • 風險:${t.riskLevel} • 信度:${t.confidence} • ${t.admiralty}</span>
+                        <h3>${t.name}</h3>
+                        <p>${t.summary}</p>
+                        <div style="font-size:0.75rem; color:#bae6fd; margin-top:4px;">${t.keyMetric}</div>
+                        <div style="margin-top:auto; padding-top:8px; display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
+                            <a href="./${t.reportPath}">📄 詳閱專題</a>
+                            <a href="./docs/history/index.html?q=${encodeURIComponent(t.historyQuery)}&from=${t.historyFrom}&to=${t.historyTo}&focus=1">🕰️ 歷史先例</a>
+                        </div>
+                    </article>
+                `).join(''));
+            }
         })();
     </script>
 </body>

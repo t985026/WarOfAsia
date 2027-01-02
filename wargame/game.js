@@ -2586,7 +2586,25 @@
         if (pendingBridgeState.ewSuppressedBlue > 0) ops.ewSuppressed.blue = pendingBridgeState.ewSuppressedBlue;
         if (pendingBridgeState.japanROE) ops.japanROE = pendingBridgeState.japanROE;
         if (pendingBridgeState.redBonusCp > 0) cp.red += pendingBridgeState.redBonusCp;
-        addLog(`🔗 【已同步戰情預警儀表板態勢】Axis A:${pendingBridgeState.axisACode} / Axis B:${pendingBridgeState.axisBCode}｜海纜 ${ops.cableIntegrity}%｜電戰壓制 ${ops.ewSuppressed.blue} 回｜紅軍動員 +${pendingBridgeState.redBonusCp} CP！`, 'warn');
+
+        const isV2 = pendingBridgeState.bridgeVersion >= 2;
+        const asOfTag = pendingBridgeState.intelAsOf ? ` (${String(pendingBridgeState.intelAsOf).slice(0, 10)})` : '';
+        const covTag = isV2 ? `｜覆蓋率 A:${pendingBridgeState.axisACoverage ?? 100}%/B:${pendingBridgeState.axisBCoverage ?? 100}%` : '';
+        addLog(`🔗 【已同步 FSIAS 情報中心態勢${asOfTag}】Axis A:${pendingBridgeState.axisACode} / Axis B:${pendingBridgeState.axisBCode}${covTag}｜海纜 ${ops.cableIntegrity}%｜電戰壓制 ${ops.ewSuppressed.blue} 回｜紅軍動員 +${pendingBridgeState.redBonusCp} CP！`, 'warn');
+
+        if (isV2 && pendingBridgeState.energyShockLevel >= 1) {
+            const eText = pendingBridgeState.energyShockLevel >= 2
+                ? '荷姆茲海運實質受阻假設：藍方初期補給與燃料節流壓力升高 (-15 CP)'
+                : '中東航運警戒：須留意東亞 LNG／原油到港與持久戰補給韌性';
+            if (pendingBridgeState.energyShockLevel >= 2) cp.blue = Math.max(40, cp.blue - 15);
+            addLog(`⛽ 【跨戰區能源連動】${eText}`, 'warn');
+        }
+        if (isV2 && pendingBridgeState.usTheaterLoad >= 1) {
+            const uText = pendingBridgeState.usTheaterLoad >= 2
+                ? '分析師啟用「多戰區高負荷延誤假設」：美軍印太跨區協調壓力顯著升高（僅為假設情境，非已確認事實）'
+                : '美國並行處理中東／加勒比海危機：協調負擔上升，預設維持既有印太支援不任意扣減';
+            addLog(`🌐 【美國跨戰區負荷】${uText}`, 'info');
+        }
         recomputeVisibility();
         updateHUD();
         updateInspector();

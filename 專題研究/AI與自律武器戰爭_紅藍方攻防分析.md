@@ -1,5 +1,7 @@
 # 專題研究：AI與自律武器戰爭_紅藍方攻防分析（AI and Autonomous Weapons Warfare: Red/Blue Team Offense and Defense Analysis）
 
+> [中國 AI 與空中、水下無人系統跨國合作評估](./2027-01-02中國AI與空中水下無人系統跨國合作評估.md) 匯整設施證據與戰時假說。
+
 ## 2027-01-01 更新｜人員能否覆核系統決定
 
 聯合國自律武器問答整理了秘書長在 2026 年對決策權移交機器的警告。

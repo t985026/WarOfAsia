@@ -92,6 +92,19 @@ function initHistory() {
     const anomalies = window.historyAnomalies || {};
     const decadeNotes = window.historyDecadeNotes || {};
 
+    // 支援 FSIAS 情報中心帶參數跳轉（?q=...&from=...&to=...&focus=1&tab=...）
+    if (typeof location !== 'undefined' && location.search) {
+        const sp = new URLSearchParams(location.search);
+        if (sp.has('q') && el('#q')) el('#q').value = sp.get('q');
+        if (sp.has('from') && el('#from')) el('#from').value = sp.get('from');
+        if (sp.has('to') && el('#to')) el('#to').value = sp.get('to');
+        if (sp.get('focus') === '1' || sp.get('focus') === 'true') focusOnly = true;
+        if (sp.has('tab')) {
+            const tIdx = Number(sp.get('tab'));
+            if (Number.isInteger(tIdx) && tIdx >= 0 && tIdx < window.historySets.length) tab = tIdx;
+        }
+    }
+
     function updateDecadeLink(from, to) {
         const box = el('#decade-link');
         if (!box) return;

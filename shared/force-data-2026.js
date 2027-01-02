@@ -4,7 +4,8 @@
  */
 window.WAR_2026_INTEL = {
     updatedAt: '2026-12-20',
-    edition: '2026 Q4 Verified Global & Indo-Pacific Update (Dual-Axis Warning + v3.0 Wargame)',
+    latestIntelAsOf: '2027-01-02T17:45+08:00',
+    edition: 'FSIAS v4.0 (2027-01-02 全面情報分析系統 × 2026 Q4 軍力基準)',
     dualAxisBaseline: {
         asOf: '2026-12-20',
         axisA: {
@@ -267,6 +268,7 @@ window.WAR_2026_INTEL = {
         'Taiwan MND / LY / MODA — NT$780B Special Budget (2026/05), F-16V Viper Shield, Hai Kun SS-711, Undersea Cable Law Reforms',
         'Japan MoD / ROK DAPA / KAI — JJOC, 2% GDP (~¥9T), Tomahawk, Southwest Islands Evacuation, KF-21 Rollout (2026/03) & Settlement (2026/12)',
         'Ukraine General Staff / OSINT / MSMT (2026 Q4) — >1.69M RU casualties, 12,500+ tanks, 11,000–15,000+ DPRK troops in Kursk',
-        'CSIS AMTI (SCS), TSMC / ITRI (2nm, rare earth controls), Guowang / Qianfan LEO tracking'
+        'CSIS AMTI (SCS), TSMC / ITRI (2nm, rare earth controls), Guowang / Qianfan LEO tracking',
+        '2027-01-01/02 OSINT Cross-Check (shared/intel-data-2027.js) — AP News, White House S.1744, UN SC/10314, U.S. Treasury, Taiwan MND/MODA, PNA, Yonhap'
     ]
 };

@@ -14,7 +14,7 @@ for (const [, src] of read('index.html').matchAll(/<script src="([^"]+)"/g)) {
 
 const sets = window.historySets;
 assert.equal(sets.length, 7, 'Expected 7 tables including supplement');
-assert.deepEqual(sets.map(s => s.rows.length), [4601, 255, 2816, 1030, 276, 1185, 128]);
+assert.deepEqual(sets.map(s => s.rows.length), [4601, 255, 2816, 1030, 276, 1185, 141]);
 
 for (const [t, set] of sets.entries()) {
     for (const row of set.rows) {
@@ -31,6 +31,7 @@ assert.equal(ctx.selectRows(3, '#233', 1965, 1965).length, 2);
 assert(ctx.selectRows(4, '半島', 2018, 2018).length);
 assert(ctx.selectRows(5, '臺灣', 1996, 1996).length);
 assert(ctx.selectRows(2, 'Ukraine', 2022, 2022).length);
+for(const [year,name] of [[1949,'登步島'],[1958,'八二三'],[1965,'烏坵']]) assert(ctx.selectRows(6,name,year,year).length);
 assert(ctx.selectRows(6, '舊金山', 1950, 1959).length >= 1, 'supplement SF treaty');
 assert(ctx.selectRows(6, '芬蘭', 2020, 2027).length >= 1, 'supplement Finland NATO');
 assert(ctx.selectRows(6, '豪豬', 2026, 2026).length >= 1, 'supplement S.1744');

@@ -6,13 +6,13 @@
  *  2) 五階門檻評估（Capability → Mobilization → Forward Deployment → Tactical Posture → Immediate Execution）
  *  3) 2026 Q4 亞太與全球軍力情勢（銜接 shared/force-data-2026.js）
  *  4) 四國聯合兵棋時間軸 (T-90 ~ T+30，更新至 2026 JJOC / Viper Shield / 海鯤號 / 庫斯克聯動)
- *  5) 28 份專題研究、情境劇本與俄烏前奏×臺海雙軸預警模型圖書館
+ *  5) 30 份專題研究、情境劇本與俄烏前奏×臺海雙軸預警模型圖書館
  *  6) 5 大互動式戰略決策樹模擬想定（新增 2026–2027 飽和飛彈第一擊與日本有限介入 ROE）
  */
 
 window.WAR_DATA = {
-    updatedAt: '2026-12-20',
-    edition: '2026 Q4 雙軸即時預警 × v3.0 兵推聯動版',
+    updatedAt: '2027-01-02',
+    edition: 'FSIAS v4.0 — 2027-01-02 全面情報分析系統 × 雙軸四態預警 × ACH',
 
     // 36 項複合預警指標庫（附 axis: 'quarantine' | 'invasion' | 'both' 與 2026 Q4 實況基準 baseline2026）
     warningMetrics: [
@@ -393,34 +393,34 @@ window.WAR_DATA = {
         }
     ],
 
-    // 四國區域戰略數據卡片 (2026 Q4 最新公開數據)
+    // 四國區域戰略數據卡片 (對齊 2027-01-02 最新公開情報 × 2026 Q4 軍力基準)
     countries: {
         china: {
             name: '中國 (紅方 PLA)', flag: '🇨🇳',
             docLink: '中國/中國紅方國家級滲透與混合威脅架構_完整總版.md',
-            kpi2026: 'FY26 預算 $281B+｜332 艦｜2,750 彈道飛彈｜DF-27｜核彈頭低 600+',
-            strategy: '雙軸並行（Axis A 海警執法隔離 ＋ Axis B 兩棲／滾裝船／浮動棧橋聯合突擊）、短中遠程飽和飛彈壓制與國網／千帆低軌星座建置。',
+            kpi2026: 'FY26 預算 $281B+｜332 艦｜2,750 彈道飛彈｜核低 600+｜中古／俄無人機評估',
+            strategy: '雙軸並行（Axis A 海警執法隔離 ＋ Axis B 兩棲／滾裝船／浮動棧橋聯合突擊）、短中遠程飽和飛彈壓制、國網／千帆低軌星座與雙邊無人機零組件供應網絡。',
             vulnerabilities: '跨海兩棲投送極度依賴有限港口與滾裝船、易遭水雷／USV／潛艦與 LRASM 斷鏈、高強度封鎖觸發全球金融與能源反噬。'
         },
         taiwan: {
             name: '臺灣 (藍方 ROC)', flag: '🇹🇼',
             docLink: '臺灣/2027中共侵臺情境_區域軍政環境與複合預警評估_完整總版.md',
-            kpi2026: 'NT$7,800 億特別預算｜66 架 F-16V Viper Shield｜海鯤號 SS-711｜海纜修法',
-            strategy: '全社會防衛韌性、紅灘阻絕與智慧水雷封鎖、海鋒機動反艦＋快奇 USV＋HIMARS＋雄二E 源頭壓制、佳山地下洞庫與樂山長程反導預警。',
-            vulnerabilities: 'LNG 天然氣存量短（~10–14 天）、14 條海纜登陸站集中、露天機場跑道易遭首波彈道飛彈癱瘓。'
+            kpi2026: 'NT$7,800 億特別預算｜美豪豬法案 S.1744 成法｜F-16V Viper Shield｜海鯤 SS-711｜臺馬三號估 2027/12 修復',
+            strategy: '全社會防衛韌性、紅灘阻絕與智慧水雷封鎖、海鋒機動反艦＋快奇 USV＋HIMARS＋雄二E 源頭壓制、佳山地下洞庫、樂山長程預警與 LEO 備援。',
+            vulnerabilities: 'LNG 天然氣存量短（~10–14 天，易受荷姆茲航運波動外溢）、14 條海纜登陸站集中、露天機場跑道易遭首波彈道飛彈癱瘓。'
         },
         japan: {
             name: '日本 (美日聯防樞紐)', flag: '🇯🇵',
             docLink: '日本/日本藍方國家持續運作與全社會防衛架構_完整總版.md',
-            kpi2026: '防衛費 GDP 2% (~¥9兆)｜JJOC 統合作戰司令部啟用｜Tomahawk / 12式 ER',
+            kpi2026: '新防衛預算逾 ¥13.4 兆日圓｜JJOC 統合作戰司令部｜無人機／匿蹤打擊｜Tomahawk / 12式 ER',
             strategy: '啟用 JJOC 對接美軍 USFJ，宮古／石垣部署 12 式增程反艦與 PAC-3，制定西南諸島撤離藍圖；戰時依 ROE 採「開放嘉手納基地」或遭襲觸發安保第 5 條全面參戰。',
-            vulnerabilities: '嘉手納基地位於 DF-26／DF-17 射程內、西南諸島 12 萬居民疏散與離島補給壓力。'
+            vulnerabilities: '嘉手納基地位於 DF-26／DF-17 射程內、西南諸島 12 萬居民疏散、中東能源航線依賴與離島補給壓力。'
         },
         korea: {
             name: '韓國 (半島嚇阻與工業後盾)', flag: '🇰🇷',
             docLink: '韓國/韓國藍方_臺海外溢北韓第二戰場與中國複合威脅_完整總版.md',
-            kpi2026: '首架量產 KF-21 下線交付 (2026/03)｜北韓派兵庫斯克 1.1–1.5 萬+ 外溢警戒',
-            strategy: '美韓聯合司令部防範俄朝同盟外溢與 DMZ 第二戰場牽制，憑藉先進軍工產能與半導體體系維持東北亞戰略穩定。',
+            kpi2026: '量產 KF-21 交付｜籌備首艘核動力潛艦（美核燃料協商中）｜北韓擴核與庫斯克 1.1–1.5 萬+ 外溢警戒',
+            strategy: '美韓聯合司令部防範俄朝同盟外溢與 DMZ 第二戰場牽制，推進水下核潛艦籌備並憑藉軍工與半導體體系維持東北亞戰略穩定。',
             vulnerabilities: '北韓自俄烏戰場獲取無人機、飛彈與實戰經驗回饋，首爾首都圈距 DMZ 僅數十公里。'
         }
     },
@@ -489,8 +489,88 @@ window.WAR_DATA = {
         }
     ],
 
-    // 專題研究、劇本與俄烏前奏×臺海雙軸預警模型圖書館 (28 份精選核心報告)
+    // 專題研究、劇本與俄烏前奏×臺海雙軸預警模型圖書館 (31 份精選核心報告)
     researchLibrary: [
+        {
+            "id": "doc-20270102-master",
+            "title": "2027-01-02 全面情報分析總報（FSIAS v4.0）",
+            "titleEn": "Full-Spectrum Intelligence Analysis Master Brief · 2027-01-02",
+            "category": "research",
+            "categoryName": "全面總報",
+            "filePath": "專題研究/2027-01-02全面情報分析總報.md",
+            "wordCount": "六戰區 × 三組 ACH",
+            "updateNote": "2027-01-02 最新總報：整合中東真約行動與 IRGC 禁航威脅、美古情報信函、俄烏停火、四態雙軸覆蓋率與 ACH 假說結論。",
+            "admiralty": "B2",
+            "level": "中",
+            "confidence": "中",
+            "summary": "彙整截至 2027-01-02 之全球六大戰區態勢、跨戰區因果傳導圖、三組 ACH 反證檢核與未來 30 日未決項升／降級觸發條件。",
+            "tags": [
+                "2027-01-02",
+                "FSIAS",
+                "ACH",
+                "Admiralty",
+                "伊朗",
+                "荷姆茲",
+                "古巴",
+                "臺海",
+                "全面總報"
+            ],
+            "highlights": [
+                "中東美以對伊朗聯合打擊與 IRGC 油輪禁令推升東亞能源到貨警戒",
+                "ACH 反證檢核支持「各自行動、效果疊加」，反駁「多國事前約定共同策動」",
+                "四態雙軸預警將未覆蓋之內陸動員項目如實標註為未知待核 (unknown)"
+            ]
+        },
+        {
+            "id": "doc-unmanned-cooperation",
+            "title": "中國 AI 與空中、水下無人系統跨國合作評估",
+            "titleEn": "Cross-border unmanned systems cooperation",
+            "category": "research",
+            "categoryName": "專題研究",
+            "filePath": "專題研究/2027-01-02中國AI與空中水下無人系統跨國合作評估.md",
+            "wordCount": "四國比較",
+            "summary": "核對俄羅斯、伊朗、巴基斯坦與古巴的空中、水下無人系統及設施合作證據。",
+            "tags": [
+                "中國",
+                "俄羅斯",
+                "伊朗",
+                "巴基斯坦",
+                "古巴",
+                "AI",
+                "無人機",
+                "水下"
+            ],
+            "highlights": [
+                "俄方無人機生產涉及中國企業，美方提出制裁指控",
+                "巴海軍使用中國空中無人機並自述研發水下載具",
+                "四國共同試驗及資料回饋尚未證實"
+            ]
+        },
+        {
+            "id": "doc-20270102",
+            "title": "2027-01-02 全球局勢與跨戰區更新",
+            "titleEn": "Global update | 2 January 2027",
+            "category": "research",
+            "categoryName": "全球局勢",
+            "filePath": "專題研究/2027-01-02全球局勢與跨戰區更新.md",
+            "wordCount": "五個主題",
+            "summary": "美以恢復對伊朗打擊，美方情報評估中古無人機合作，俄烏相互指控違反停火，臺海通報持續。",
+            "tags": [
+                "2027",
+                "伊朗",
+                "美國",
+                "以色列",
+                "古巴",
+                "中國",
+                "俄烏",
+                "臺海"
+            ],
+            "highlights": [
+                "中東衝突升高，航運影響待核",
+                "美方情報稱中古合作，未提供迫近攻擊證據",
+                "俄烏相互指控違反停火"
+            ]
+        },
         {
             "id": "history-1900",
             "title": "1900–2027 戰役、條約與政治變遷",
@@ -1028,8 +1108,15 @@ window.WAR_DATA = {
         }
     ],
 
-    // 互動式戰略決策樹模擬器 (5 大核心想定 — 新增 2026–2027 飽和飛彈與日本 ROE 抉擇)
+    // 互動式戰略決策樹模擬器 (6 大核心想定 — 新增 2027 多戰區同步危機)
     wargameDecisionTrees: [
+        {
+            id: 'dt-2027-multitheater',
+            title: '🆕 想定零 (2027-01最新)：多戰區同步危機（中東禁航 × 加勒比海分心 × 臺海灰帶）',
+            description: '對齊 2027-01-02 真實跨戰區態勢！美以對伊朗衝突引發海灣油運警戒、美古斷交與俄烏停火脆弱之際，臺海出現海警擴大巡查與離島海纜異常。你必須在情報不完全（高未知態）下做出精準的能源、外交與預警決策，避免誤判升級或準備不足！',
+            initialState: { resilience: 84, allianceSupport: 48, spilloverRisk: 38, panicLevel: 24 },
+            startNodeId: 'node-27-1'
+        },
         {
             id: 'dt-2026-salvo',
             title: '⭐ 想定一 (2026最新)：飽和飛彈第一擊、紅灘布雷與日本 ROE 抉擇',
@@ -1373,6 +1460,55 @@ window.WAR_DATA = {
                 if (totalScore >= 105) return { resultTitle: '🏆 預警卓越：前導破壞全面挫敗', rating: 'S 級防衛', color: 'var(--color-green)', summary: '受限附件 A–G 鏈路完美接軌，成功瓦解戰前非動能奇襲！' };
                 if (totalScore >= 75) return { resultTitle: '🛡️ 戰術受控：核心指揮存活', rating: 'A 級防衛', color: 'var(--color-yellow)', summary: '雖承受部分干擾，但順利過渡至全面防禦態勢。' };
                 return { resultTitle: '⚠️ 指管失能危機：資訊孤島風險', rating: 'C 級警訊', color: 'var(--color-red)', summary: '前導干擾處置遲滯，須強化自動化衛星切轉與零信任演練。' };
+            }
+        },
+
+        // === 2027-01 多戰區同步危機想定 ===
+        'node-27-1': {
+            timeCode: '2027-01-02 D+0 · 中東禁航威脅與臺海灰帶疊加',
+            title: '荷姆茲油輪停靠禁令衝擊東亞能源預期，社群熱炒「美軍分身乏術」',
+            content: 'IRGC 宣布波斯灣／阿曼灣油輪停靠禁令後國際油價急漲 8%，同時美軍剛處理完哈瓦那斷交與國會聽證。臺海近四日偵獲常態共艦與氣球，但 10 項內陸動員與秘密通道指標仍處「未知／待核」。內閣與社群要求立即宣告臺海進入 RED 臨戰戒備。',
+            choices: [
+                {
+                    text: 'A. 依 ICD 203 與四態雙軸原則：維持 Axis A/B 實況判讀不任意跳升 RED，同步啟動【受限附件 B】LNG 替代船期與戰爭險追蹤，並針對 10 項未知指標向盟國申請商業衛星／AIS 交叉查核',
+                    effects: { resilience: +14, allianceSupport: +16, panicLevel: -12, spilloverRisk: -4 },
+                    feedback: '極佳情報紀律！避免「把未觀測誤判為開戰」或「把單方聲明當作全面封航」，同時精準鎖定能源到港與未知盲區補證。',
+                    nextNodeId: 'node-27-2'
+                },
+                {
+                    text: 'B. 將中東衝突、安理會聲援與北韓談話直接相加計分，宣布臺海進入 RED 臨戰緊急狀態並下令全面戰時配給',
+                    effects: { resilience: -8, allianceSupport: -10, panicLevel: +24, spilloverRisk: +12 },
+                    feedback: '違反同源去重與證據門檻原則！在缺乏實體動員與強制登檢證據下過度反應，引發國內金融與民生恐慌，反而給認知戰可乘之機。',
+                    nextNodeId: 'node-27-2'
+                }
+            ]
+        },
+        'node-27-2': {
+            timeCode: '2027-01-09 D+7 · 豪豬法案履行核對與離島海纜韌性考驗',
+            title: '臺馬三號待修期間又見權宜輪於海纜區徘徊，外界質疑美方軍售交期排擠',
+            content: '一週後，中東防空彈藥消耗持續，媒體報導部分印太裝備交付可能遞延；同時臺馬三號海纜仍在排程待修，又有不明權宜輪於北部海纜保護區減速徘徊。',
+            choices: [
+                {
+                    text: 'A. 依 2026 海纜法制派海巡即刻驅離與登檢蒐證並預先熱備 LEO 衛星頻寬；對美方則以「原承諾 vs 實際交付排程」對照表透過豪豬法案（S.1744）工作層核對，不以媒體傳聞作政治指控',
+                    effects: { resilience: +16, allianceSupport: +18, panicLevel: -10, spilloverRisk: -5 },
+                    feedback: '務實且具威懾力！成功化解海纜灰帶試探，並透過美日臺工作層確認核心軍售未遭實質排擠，穩固印太協同。',
+                    nextNodeId: 'node-27-final'
+                },
+                {
+                    text: 'B. 公開指責盟國因中東與加勒比海棄守印太，同時暫緩對海纜區權宜輪執法以避免摩擦',
+                    effects: { resilience: -16, allianceSupport: -22, panicLevel: +18, spilloverRisk: +10 },
+                    feedback: '未經交付實證即公開質疑同盟嚴重損傷互信，且海纜姑息讓灰帶行動得寸進尺！',
+                    nextNodeId: 'node-27-final'
+                }
+            ]
+        },
+        'node-27-final': {
+            isEnd: true, title: '推演結束：2027 多戰區同步危機情報與應變評估',
+            evaluate: function(state) {
+                const score = state.resilience + state.allianceSupport - state.panicLevel - Math.round(state.spilloverRisk * 0.4);
+                if (score >= 108) return { resultTitle: '🏆 情報精準：跨戰區壓力下穩健控局', rating: 'S 級情報指揮', color: 'var(--color-green)', summary: '完美落實 ICD 203 證據分級、同源去重與未知態管理，在能源與海纜風險升高下守住社會穩定與同盟協同！' };
+                if (score >= 78) return { resultTitle: '🛡️ 處置尚穩：具可控警戒餘裕', rating: 'A 級情報指揮', color: 'var(--color-yellow)', summary: '大致避免誤判升級，惟須持續強化能源替代來源與對未知動員指標的跨源補盲能力。' };
+                return { resultTitle: '⚠️ 認知與誤判風險：陷入多線資訊失真', rating: 'C 級警訊', color: 'var(--color-red)', summary: '未能區分「跨區噪音」與「可觀測實質排擠」，導致過早恐慌或同盟互信受損。建議檢視 ACH 矩陣重校判準。' };
             }
         }
     }
